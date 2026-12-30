@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator ng taas ng mesa at upuan | Sanggunian sa taas ng upuan at mesa</title>
+  <meta name="description" content="Ilagay ang taas ng likod ng tuhod at taas mula siko hanggang sahig habang nakaupo at nakasuot ng sapatos para tantiyahin ang taas ng upuan, mesa, at kung kailangan ng footrest. Sa browser lang ginagawa ang kuwenta.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/tl/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lumaktaw sa pangunahing nilalaman</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Calculator ng taas ng mesa at upuan</h1>
+      <nav class="lang-nav" aria-label="Wika">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="./" hreflang="tl" aria-current="page">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Ilagay ang sukat habang nakaupo at nakasuot ng sapatos para tantiyahin ang angkop na taas ng upuan at mesa.</p>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Ilagay ang sukat</h2>
+      <form id="calc-form" novalidate>
+        <div class="unit-toggle" role="group" aria-label="Yunit">
+          <button type="button" data-unit="cm" aria-pressed="true">Sentimetro</button>
+          <button type="button" data-unit="in" aria-pressed="false">Pulgada</button>
+        </div>
+
+        <div class="field">
+          <label for="popliteal">Taas ng likod ng tuhod</label>
+          <p class="hint" id="popliteal-hint">Umupo nang tuwid at nakasuot ng sapatos. Sukatin nang patayo mula sa tiklop sa likod ng tuhod hanggang sahig.</p>
+          <div class="input-row">
+            <input id="popliteal" name="popliteal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="popliteal-hint popliteal-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="popliteal-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="elbow">Taas mula siko hanggang sahig</label>
+          <p class="hint" id="elbow-hint">Umupo nang tuwid at maluwag ang balikat. Ibaluktot ang siko nang mga 90 digri, at sukatin mula sa ilalim ng siko hanggang sahig.</p>
+          <div class="input-row">
+            <input id="elbow" name="elbow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="elbow-hint elbow-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="elbow-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="desk">Kasalukuyang taas ng mesa (opsyonal)</label>
+          <p class="hint" id="desk-hint">Sukatin mula sahig hanggang ibabaw ng mesa. Puwedeng iwanang blangko; makukuha pa rin ang iminumungkahing taas.</p>
+          <div class="input-row">
+            <input id="desk" name="desk" type="text" inputmode="decimal" autocomplete="off" aria-describedby="desk-hint desk-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="desk-error" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Kuwentahin</button>
+          <button type="button" id="reset-btn">I-reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden tabindex="-1" aria-labelledby="results-title" aria-live="polite">
+      <h2 id="results-title">Resulta</h2>
+      <div id="results-body"></div>
+    </section>
+
+    <section class="card" aria-labelledby="diagram-heading">
+      <h2 id="diagram-heading">Postura at paraan ng pagsukat</h2>
+      <figure class="diagram">
+        <svg class="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">Postura at paraan ng pagsukat</title>
+        <desc id="diagram-desc">Kaliwa: likod ng tuhod hanggang sahig. Kanan: siko hanggang sahig. Ang taas ng upuan ay halos kapareho ng taas ng likod ng tuhod; ang taas ng mesa ay halos kapareho ng taas mula siko hanggang sahig.</desc>
+        <rect x="0" y="0" width="360" height="250" fill="#f4f1ea"/>
+        <line x1="16" y1="228" x2="344" y2="228" stroke="#1c1917" stroke-width="3"/>
+        <rect x="78" y="156" width="86" height="12" rx="3" fill="#0f5c4c"/>
+        <rect x="86" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="146" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="78" y="96" width="12" height="72" rx="3" fill="#0f5c4c"/>
+        <circle cx="112" cy="52" r="16" fill="#1c1917"/>
+        <path d="M112 68 v88" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 156 h56" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M168 156 v72" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M160 228 h24" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 92 h42" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M154 92 v28" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <rect x="198" y="114" width="126" height="10" rx="2" fill="#44403c"/>
+        <rect x="206" y="124" width="10" height="104" fill="#44403c"/>
+        <rect x="306" y="124" width="10" height="104" fill="#44403c"/>
+        <line x1="48" y1="156" x2="48" y2="228" stroke="#9f1239" stroke-width="2"/>
+        <polygon points="48,156 44,164 52,164" fill="#9f1239"/>
+        <polygon points="48,228 44,220 52,220" fill="#9f1239"/>
+        <text x="18" y="196" font-size="13" fill="#9f1239">P</text>
+        <line x1="248" y1="120" x2="248" y2="228" stroke="#0f5c4c" stroke-width="2"/>
+        <polygon points="248,120 244,128 252,128" fill="#0f5c4c"/>
+        <polygon points="248,228 244,220 252,220" fill="#0f5c4c"/>
+        <text x="256" y="180" font-size="13" fill="#0f5c4c">E</text>
+      </svg>
+        <figcaption>Kaliwa: likod ng tuhod hanggang sahig. Kanan: siko hanggang sahig. Ang taas ng upuan ay halos kapareho ng taas ng likod ng tuhod; ang taas ng mesa ay halos kapareho ng taas mula siko hanggang sahig.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Paano gamitin</h2>
+      <ol>
+        <li>Isuot ang sapatos na karaniwan mong ginagamit sa trabaho, at umupo sa patag na upuan nang natural na tuwid ang likod.</li>
+        <li>Sukatin ang taas ng likod ng tuhod: patayo mula sa tiklop sa likod ng tuhod hanggang sahig.</li>
+        <li>Sukatin ang taas mula siko hanggang sahig: nakababa ang braso, mga 90 digri ang siko, mula sa ilalim ng siko hanggang sahig.</li>
+        <li>Opsyonal na ilagay ang kasalukuyang taas ng mesa para makita kung paano mag-adjust kung masyadong mataas o mababa ang mesa.</li>
+        <li>Pindutin ang Kuwentahin. Kapag blangko o labas sa saklaw ang numero, may lalabas na error at walang resultang ipapakita.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Mga madalas itanong</h2>
+        <details>
+          <summary>Bakit kailangang nakasuot ng sapatos?</summary>
+          <p>Karamihan ay nagtatrabaho nang nakasuot ng sapatos. Mas malapit sa totoong upo ang sukat nang may sapatos.</p>
+        </details>
+        <details>
+          <summary>Ano ang formula?</summary>
+          <p>Ang iminumungkahing taas ng upuan ay halos kapareho ng taas ng likod ng tuhod. Ang iminumungkahing taas ng mesa ay halos kapareho ng taas mula siko hanggang sahig. Kung mas mataas ang mesa, itaas ang upuan nang kasinglayo ng diperensiya at gumamit ng footrest na kasingtaas niyon. Kung mas mababa ang mesa, itaas ang mesa. Pinasimpleng sanggunian ito, hindi payong medikal.</p>
+        </details>
+        <details>
+          <summary>Sine-save o ina-upload ba ang inilagay ko?</summary>
+          <p>Hindi. Sa browser mo lang ginagawa ang kuwenta. Hindi naiiwan ang inilagay mo pagkaalis sa pahina.</p>
+        </details>
+        <details>
+          <summary>Paano kung hindi komportable ang resulta?</summary>
+          <p>Gamitin ang mga numero bilang simula, saka i-fine-tune ayon sa upuan, kapal ng mesa, at nakagawian. Kung may sakit o pinsala, kumonsulta sa kwalipikadong propesyonal sa kalusugan.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Kaugnay na sanggunian</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/tl?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Mga gamit sa home office at ergonomic na upuan</a></li>
+        <li><a href="https://chienhomeoffice.com/tl/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Gamit kapag matagal umupo: footrest, lumbar pillow, at monitor arm</a></li>
+      </ul>
+      <p class="disclosure">Nagli-link ang tool na ito pabalik sa chienhomeoffice.com. Ang ilang link sa site na iyon ay affiliate links. Kapag bumili ka sa pamamagitan ng mga iyon, maaaring makakuha ng komisyon ang maintainer. Walang direktang affiliate link sa pahinang ito.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privacy: ang sukat na inilagay mo ay kinukuwenta lang sa browser. Hindi ito umaalis sa device at hindi sine-save.</p>
+      <p>Disclaimer: pinasimpleng sanggunian ang resulta, hindi payong medikal. Kung may sakit, pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+      <p><a href="https://github.com/chienlung64-sudo/desk-chair-calculator">Source code</a> · <a href="https://chienhomeoffice.com/tl?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/calculator.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
