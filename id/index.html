@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator tinggi meja dan kursi | Acuan dudukan dan meja ergonomis</title>
+  <meta name="description" content="Masukkan tinggi lipatan lutut dan tinggi siku ke lantai saat duduk dengan sepatu untuk memperkirakan tinggi dudukan, tinggi meja, dan apakah pijakan kaki diperlukan. Perhitungan hanya di browser.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/id/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Kalkulator tinggi meja dan kursi</h1>
+      <nav class="lang-nav" aria-label="Bahasa">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="./" hreflang="id" aria-current="page">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Masukkan ukuran yang diambil saat duduk dengan sepatu untuk memperkirakan tinggi dudukan dan meja yang sesuai.</p>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Masukkan ukuran</h2>
+      <form id="calc-form" novalidate>
+        <div class="unit-toggle" role="group" aria-label="Satuan">
+          <button type="button" data-unit="cm" aria-pressed="true">Sentimeter</button>
+          <button type="button" data-unit="in" aria-pressed="false">Inci</button>
+        </div>
+
+        <div class="field">
+          <label for="popliteal">Tinggi lipatan lutut</label>
+          <p class="hint" id="popliteal-hint">Duduk tegak dengan sepatu. Ukur lurus dari lipatan di belakang lutut ke lantai.</p>
+          <div class="input-row">
+            <input id="popliteal" name="popliteal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="popliteal-hint popliteal-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="popliteal-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="elbow">Tinggi siku ke lantai</label>
+          <p class="hint" id="elbow-hint">Duduk tegak dengan bahu rileks. Tekuk siku sekitar 90 derajat, lalu ukur dari bawah siku ke lantai.</p>
+          <div class="input-row">
+            <input id="elbow" name="elbow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="elbow-hint elbow-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="elbow-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="desk">Tinggi meja saat ini (opsional)</label>
+          <p class="hint" id="desk-hint">Ukur dari lantai ke permukaan meja. Boleh dikosongkan; perkiraan tinggi tetap bisa dihitung.</p>
+          <div class="input-row">
+            <input id="desk" name="desk" type="text" inputmode="decimal" autocomplete="off" aria-describedby="desk-hint desk-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="desk-error" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Hitung</button>
+          <button type="button" id="reset-btn">Atur ulang</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden tabindex="-1" aria-labelledby="results-title" aria-live="polite">
+      <h2 id="results-title">Hasil</h2>
+      <div id="results-body"></div>
+    </section>
+
+    <section class="card" aria-labelledby="diagram-heading">
+      <h2 id="diagram-heading">Postur dan cara mengukur</h2>
+      <figure class="diagram">
+        <svg class="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">Postur dan cara mengukur</title>
+        <desc id="diagram-desc">Kiri: lipatan lutut ke lantai. Kanan: siku ke lantai. Tinggi dudukan kira-kira sama dengan tinggi lipatan lutut; tinggi meja kira-kira sama dengan tinggi siku ke lantai.</desc>
+        <rect x="0" y="0" width="360" height="250" fill="#f4f1ea"/>
+        <line x1="16" y1="228" x2="344" y2="228" stroke="#1c1917" stroke-width="3"/>
+        <rect x="78" y="156" width="86" height="12" rx="3" fill="#0f5c4c"/>
+        <rect x="86" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="146" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="78" y="96" width="12" height="72" rx="3" fill="#0f5c4c"/>
+        <circle cx="112" cy="52" r="16" fill="#1c1917"/>
+        <path d="M112 68 v88" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 156 h56" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M168 156 v72" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M160 228 h24" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 92 h42" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M154 92 v28" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <rect x="198" y="114" width="126" height="10" rx="2" fill="#44403c"/>
+        <rect x="206" y="124" width="10" height="104" fill="#44403c"/>
+        <rect x="306" y="124" width="10" height="104" fill="#44403c"/>
+        <line x1="48" y1="156" x2="48" y2="228" stroke="#9f1239" stroke-width="2"/>
+        <polygon points="48,156 44,164 52,164" fill="#9f1239"/>
+        <polygon points="48,228 44,220 52,220" fill="#9f1239"/>
+        <text x="18" y="196" font-size="13" fill="#9f1239">P</text>
+        <line x1="248" y1="120" x2="248" y2="228" stroke="#0f5c4c" stroke-width="2"/>
+        <polygon points="248,120 244,128 252,128" fill="#0f5c4c"/>
+        <polygon points="248,228 244,220 252,220" fill="#0f5c4c"/>
+        <text x="256" y="180" font-size="13" fill="#0f5c4c">E</text>
+      </svg>
+        <figcaption>Kiri: lipatan lutut ke lantai. Kanan: siku ke lantai. Tinggi dudukan kira-kira sama dengan tinggi lipatan lutut; tinggi meja kira-kira sama dengan tinggi siku ke lantai.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Cara memakai</h2>
+      <ol>
+        <li>Pakai sepatu yang biasa digunakan saat bekerja, lalu duduk di kursi yang rata dengan punggung tegak alami.</li>
+        <li>Ukur tinggi lipatan lutut: lurus dari lipatan di belakang lutut ke lantai.</li>
+        <li>Ukur tinggi siku ke lantai: lengan atas menggantung, siku sekitar 90 derajat, dari bawah siku ke lantai.</li>
+        <li>Jika mau, isi tinggi meja saat ini untuk melihat penyesuaian bila meja terlalu tinggi atau terlalu rendah.</li>
+        <li>Tekan Hitung. Jika angka kosong atau di luar rentang, muncul pesan kesalahan dan hasil tidak ditampilkan.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Pertanyaan umum</h2>
+        <details>
+          <summary>Mengapa diukur dengan sepatu?</summary>
+          <p>Kebanyakan orang bekerja dengan sepatu. Ukuran dengan sepatu lebih dekat ke posisi duduk sehari-hari.</p>
+        </details>
+        <details>
+          <summary>Apa rumusnya?</summary>
+          <p>Perkiraan tinggi dudukan kira-kira sama dengan tinggi lipatan lutut. Perkiraan tinggi meja kira-kira sama dengan tinggi siku ke lantai. Jika meja lebih tinggi, naikkan kursi sebesar selisih itu dan gunakan pijakan kaki dengan tinggi yang sama. Jika meja lebih rendah, naikkan meja. Ini acuan sederhana, bukan saran medis.</p>
+        </details>
+        <details>
+          <summary>Apakah input disimpan atau diunggah?</summary>
+          <p>Tidak. Perhitungan hanya terjadi di browser Anda. Input tidak disimpan setelah Anda meninggalkan halaman.</p>
+        </details>
+        <details>
+          <summary>Bagaimana jika hasilnya terasa kurang nyaman?</summary>
+          <p>Gunakan angka itu sebagai titik awal, lalu sesuaikan dengan kursi, ketebalan meja, dan kebiasaan Anda. Jika ada nyeri atau cedera, konsultasikan dengan tenaga kesehatan.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Sumber terkait</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/id?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Pilihan perlengkapan kerja di rumah dan kursi ergonomis</a></li>
+        <li><a href="https://chienhomeoffice.com/id/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Perlengkapan duduk lama: pijakan kaki, bantal pinggang, dan bracket monitor</a></li>
+      </ul>
+      <p class="disclosure">Alat ini menautkan kembali ke chienhomeoffice.com. Sebagian tautan di situs itu adalah tautan afiliasi. Jika Anda membeli melalui tautan tersebut, pengelola dapat memperoleh komisi. Halaman ini tidak berisi tautan afiliasi langsung.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privasi: ukuran yang Anda masukkan hanya dihitung di browser. Data tidak meninggalkan perangkat dan tidak disimpan.</p>
+      <p>Penafian: hasil adalah nilai acuan sederhana, bukan saran medis. Jika ada nyeri, cedera, atau kebutuhan khusus, cari bantuan profesional.</p>
+      <p><a href="https://github.com/chienlung64-sudo/desk-chair-calculator">Kode sumber</a> · <a href="https://chienhomeoffice.com/id?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/calculator.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
