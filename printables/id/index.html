@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pembuat perencana dan halaman mewarnai | A4 dan Letter</title>
+  <meta name="description" content="Pilih perencana mingguan, tugas harian, pelacak kebiasaan 30 hari, catatan air berdiri istirahat, atau halaman mewarnai orisinal. Pratinjau, lalu cetak atau simpan sebagai PDF. Pola digambar oleh kode, tanpa gambar pihak ketiga.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style id="page-size-style">@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Perencana dan halaman mewarnai</h1>
+      <nav class="lang-nav" aria-label="Bahasa">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="./" hreflang="id" aria-current="page">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Pilih templat dan ukuran kertas, pratinjau lembarnya, lalu cetak atau simpan sebagai PDF. Untuk orang tua dan guru yang membutuhkan lembar latihan kosong.</p>
+
+    <p class="notice">Lembar cetak ini adalah acuan perencanaan dan kegiatan umum. Ini bukan saran medis, pendidikan, atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+
+    <section class="card" id="printables-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Pilih templat</h2>
+      <div class="choice-row" role="group" aria-label="Templat">
+        <button type="button" data-template="weekly" aria-pressed="true">Perencana mingguan</button>
+        <button type="button" data-template="daily" aria-pressed="false">Tugas harian</button>
+        <button type="button" data-template="habit" aria-pressed="false">Kebiasaan 30 hari</button>
+        <button type="button" data-template="tracker" aria-pressed="false">Air / berdiri / istirahat</button>
+        <button type="button" data-template="coloring" aria-pressed="false">Halaman mewarnai</button>
+      </div>
+      <p class="hint">Ukuran kertas</p>
+      <div class="choice-row" role="group" aria-label="Kertas">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button>
+        <button type="button" data-paper="letter" aria-pressed="false">Letter</button>
+      </div>
+      <div class="field">
+        <label for="label-lang">Bahasa label</label>
+        <p class="hint" id="label-hint">Teks hari dan judul yang dicetak memakai bahasa ini, dan boleh berbeda dari bahasa halaman.</p>
+        <select id="label-lang" name="label-lang" aria-describedby="label-hint">
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="id" selected>Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="tl">Tagalog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sheet-title">Judul (opsional)</label>
+        <p class="hint" id="title-hint">Kosongkan untuk memakai nama templat. Paling banyak 80 karakter.</p>
+        <div class="input-row">
+          <input id="sheet-title" name="sheet-title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-hint title-error">
+        </div>
+        <p class="error" id="title-error" hidden></p>
+      </div>
+      <div id="coloring-fields" hidden>
+        <p class="hint">Pola mewarnai</p>
+        <div class="choice-row" role="group" aria-label="Pola">
+        <button type="button" data-pattern="mandala" aria-pressed="true">Mandala</button>
+        <button type="button" data-pattern="geometric" aria-pressed="false">Geometris</button>
+        <button type="button" data-pattern="flower" aria-pressed="false">Bunga</button>
+        <button type="button" data-pattern="star" aria-pressed="false">Bintang</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="new-pattern-btn">Pola baru</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="preview-btn">Perbarui pratinjau</button>
+        <button type="button" class="btn-primary" id="print-btn">Cetak / Simpan sebagai PDF</button>
+      </div>
+      <p class="notice">Lembar cetak ini adalah acuan perencanaan dan kegiatan umum. Ini bukan saran medis, pendidikan, atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+    </section>
+
+    <section class="card" id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title">Pratinjau</h2>
+      <p class="hint">Periksa lembar di layar, lalu cetak. Di ponsel dan komputer, gunakan opsi Simpan sebagai PDF di browser.</p>
+      <div class="preview-frame" id="preview-sheet" tabindex="-1"></div>
+      <p class="live-note" id="preview-status" role="status"></p>
+      <p class="notice">Lembar cetak ini adalah acuan perencanaan dan kegiatan umum. Ini bukan saran medis, pendidikan, atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Preferensi</h2>
+      <p class="hint">Templat, kertas, bahasa label, judul, dan pola dapat disimpan di browser perangkat ini. Tidak diunggah.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">Hapus preferensi</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Cara memakai</h2>
+      <ol>
+        <li>Pilih perencana mingguan, tugas harian, pelacak kebiasaan 30 hari, catatan air / berdiri / istirahat, atau halaman mewarnai.</li>
+        <li>Pilih A4 atau Letter, serta bahasa untuk label cetak.</li>
+        <li>Isi judul jika perlu. Untuk halaman mewarnai, pilih pola atau tekan Pola baru.</li>
+        <li>Periksa tata letak di pratinjau.</li>
+        <li>Tekan Cetak / Simpan sebagai PDF, lalu pilih pencetak atau Simpan sebagai PDF.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Pertanyaan umum</h2>
+        <details>
+          <summary>Dari mana gambar mewarnai berasal?</summary>
+          <p>Halaman ini menggambar setiap bentuk dengan kode memakai lingkaran, garis, dan poligon. Tidak ada gambar, font, atau clip art pihak ketiga.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara menyimpan PDF?</summary>
+          <p>Tekan Cetak / Simpan sebagai PDF, lalu ubah tujuan menjadi Simpan sebagai PDF. Samakan ukuran kertas dengan pilihan di halaman ini.</p>
+        </details>
+        <details>
+          <summary>Di mana preferensi disimpan?</summary>
+          <p>Templat, kertas, bahasa label, judul, dan pola disimpan di localStorage perangkat ini. Gunakan Hapus preferensi untuk menghapusnya. Alat ini tidak mengunggahnya.</p>
+        </details>
+        <details>
+          <summary>Apakah ini saran medis atau pengajaran?</summary>
+          <p>Bukan. Ini lembar cetak kosong dan halaman mewarnai, bukan saran medis, pendidikan, atau saran profesional, dan tidak menggantikan penilaian oleh profesional.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Sumber terkait</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/id?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Lihat rekomendasi produk kerja di rumah</a></li>
+        <li><a href="https://chienhomeoffice.com/id/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Lihat rekomendasi produk untuk duduk lama</a></li>
+        <li><a href="https://chienhomeoffice.com/id/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Lihat rekomendasi produk tidur dan istirahat</a></li>
+      </ul>
+      <p class="disclosure">Halaman yang ditautkan di sini berisi tautan afiliasi: kalau kamu beli lewat tautan itu, saya mungkin dapat komisi. Spesifikasi dan harga mengikuti halaman produk masing-masing.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privasi: preferensi tetap di browser Anda. Lembar perencana dan halaman mewarnai dibuat di perangkat. Tidak ada data pribadi yang diunggah.</p>
+      <p>Penafian: Lembar cetak ini adalah acuan perencanaan dan kegiatan umum. Ini bukan saran medis, pendidikan, atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+      <p class="cross-link"><a href="../../id/">Kalkulator tinggi meja dan kursi</a></p>
+      <p class="cross-link"><a href="../../sit-break-reminder/id/">Pengingat istirahat duduk</a></p>
+      <p class="disclosure">Halaman yang ditautkan di sini berisi tautan afiliasi: kalau kamu beli lewat tautan itu, saya mungkin dapat komisi. Spesifikasi dan harga mengikuti halaman produk masing-masing.</p>
+      <p><a href="https://chienhomeoffice.com/id?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/patterns.js"></script>
+  <script src="../js/templates.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

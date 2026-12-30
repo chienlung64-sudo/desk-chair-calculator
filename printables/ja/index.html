@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プランナーとぬりえメーカー｜A4 と Letter で印刷</title>
+  <meta name="description" content="週間プランナー、一日のやること、30日習慣、水分・立ち上がり・休憩の記録、またはオリジナルぬりえを選び、プレビューしてから印刷または PDF 保存できます。図案はプログラムで描き、第三者の画像は使いません。">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style id="page-size-style">@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">プランナーとぬりえ</h1>
+      <nav class="lang-nav" aria-label="言語">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="./" hreflang="ja" aria-current="page">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">テンプレートと用紙を選び、プレビューしてから印刷するか PDF として保存します。保護者や先生が空白の練習用紙を用意するときに使えます。</p>
+
+    <p class="notice">この印刷物は一般的な計画と活動用の用紙です。医療上、教育上、または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+
+    <section class="card" id="printables-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">テンプレートを選ぶ</h2>
+      <div class="choice-row" role="group" aria-label="テンプレート">
+        <button type="button" data-template="weekly" aria-pressed="true">週間プランナー</button>
+        <button type="button" data-template="daily" aria-pressed="false">一日のやること</button>
+        <button type="button" data-template="habit" aria-pressed="false">30日習慣</button>
+        <button type="button" data-template="tracker" aria-pressed="false">水分・立ち上がり・休憩</button>
+        <button type="button" data-template="coloring" aria-pressed="false">ぬりえ</button>
+      </div>
+      <p class="hint">用紙サイズ</p>
+      <div class="choice-row" role="group" aria-label="用紙">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button>
+        <button type="button" data-paper="letter" aria-pressed="false">Letter</button>
+      </div>
+      <div class="field">
+        <label for="label-lang">ラベルの言語</label>
+        <p class="hint" id="label-hint">印刷される曜日や見出しはこの言語になります。ページの言語と違っても構いません。</p>
+        <select id="label-lang" name="label-lang" aria-describedby="label-hint">
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja" selected>日本語</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="tl">Tagalog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sheet-title">タイトル（任意）</label>
+        <p class="hint" id="title-hint">空欄のときはテンプレート名を使います。80 文字までです。</p>
+        <div class="input-row">
+          <input id="sheet-title" name="sheet-title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-hint title-error">
+        </div>
+        <p class="error" id="title-error" hidden></p>
+      </div>
+      <div id="coloring-fields" hidden>
+        <p class="hint">ぬりえの図案</p>
+        <div class="choice-row" role="group" aria-label="図案">
+        <button type="button" data-pattern="mandala" aria-pressed="true">マンダラ</button>
+        <button type="button" data-pattern="geometric" aria-pressed="false">幾何学</button>
+        <button type="button" data-pattern="flower" aria-pressed="false">花</button>
+        <button type="button" data-pattern="star" aria-pressed="false">星</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="new-pattern-btn">別の図案にする</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="preview-btn">プレビューを更新</button>
+        <button type="button" class="btn-primary" id="print-btn">印刷／PDF として保存</button>
+      </div>
+      <p class="notice">この印刷物は一般的な計画と活動用の用紙です。医療上、教育上、または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+    </section>
+
+    <section class="card" id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title">プレビュー</h2>
+      <p class="hint">画面で確認してから印刷します。スマートフォンでもパソコンでも、ブラウザの「PDF として保存」が使えます。</p>
+      <div class="preview-frame" id="preview-sheet" tabindex="-1"></div>
+      <p class="live-note" id="preview-status" role="status"></p>
+      <p class="notice">この印刷物は一般的な計画と活動用の用紙です。医療上、教育上、または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">設定</h2>
+      <p class="hint">テンプレート、用紙、ラベルの言語、タイトル、図案は、この端末のブラウザに残せます。アップロードはしません。</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">設定を消去</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">使い方</h2>
+      <ol>
+        <li>週間プランナー、一日のやること、30日習慣、水分・立ち上がり・休憩の記録、またはぬりえを選びます。</li>
+        <li>A4 または Letter と、印刷ラベルの言語を選びます。</li>
+        <li>必要ならタイトルを入れます。ぬりえでは図案を選ぶか、「別の図案にする」を押します。</li>
+        <li>プレビューでレイアウトを確認します。</li>
+        <li>「印刷／PDF として保存」を押し、印刷ダイアログでプリンタか PDF 保存を選びます。</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+        <details>
+          <summary>ぬりえの絵はどこから来ていますか？</summary>
+          <p>このページのプログラムが円、線、多角形で描いています。第三者の画像、フォント、クリップアートは使っていません。</p>
+        </details>
+        <details>
+          <summary>PDF にするには？</summary>
+          <p>「印刷／PDF として保存」を押し、印刷ダイアログの送信先を PDF 保存にします。用紙サイズはページ上の選択と合わせてください。</p>
+        </details>
+        <details>
+          <summary>設定はどこに保存されますか？</summary>
+          <p>テンプレート、用紙、ラベルの言語、タイトル、図案は、この端末の localStorage に保存されます。「設定を消去」で削除できます。このツールはアップロードしません。</p>
+        </details>
+        <details>
+          <summary>これは医療や教育の助言ですか？</summary>
+          <p>いいえ。空白の印刷用紙とぬりえであり、医療上、教育上、または専門的な助言ではなく、専門家による評価に代わるものでもありません。</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">関連リンク</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/ja?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">在宅ワークの商品おすすめを見る</a></li>
+        <li><a href="https://chienhomeoffice.com/ja/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">長く座るときの商品おすすめを見る</a></li>
+        <li><a href="https://chienhomeoffice.com/ja/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">睡眠・休息の商品おすすめを見る</a></li>
+      </ul>
+      <p class="disclosure">このページのリンク先にはアフィリエイトリンクが含まれます。そこからご購入いただくと、紹介料を受け取ることがあります。仕様と価格は各商品ページの記載に準じます。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>プライバシー：設定はブラウザ内にだけ残ります。プランナーとぬりえは端末上で作られ、個人情報はアップロードされません。</p>
+      <p>免責事項：この印刷物は一般的な計画と活動用の用紙です。医療上、教育上、または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+      <p class="cross-link"><a href="../../ja/">デスクと椅子の高さ計算機</a></p>
+      <p class="cross-link"><a href="../../sit-break-reminder/ja/">座りすぎ休憩リマインダー</a></p>
+      <p class="disclosure">このページのリンク先にはアフィリエイトリンクが含まれます。そこからご購入いただくと、紹介料を受け取ることがあります。仕様と価格は各商品ページの記載に準じます。</p>
+      <p><a href="https://chienhomeoffice.com/ja?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/patterns.js"></script>
+  <script src="../js/templates.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

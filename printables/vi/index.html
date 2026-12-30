@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tạo kế hoạch và tranh tô màu | In A4 và Letter</title>
+  <meta name="description" content="Chọn kế hoạch tuần, việc trong ngày, bảng thói quen 30 ngày, theo dõi uống nước đứng dậy nghỉ, hoặc tranh tô màu gốc. Xem trước rồi in hoặc lưu PDF. Hình được vẽ bằng mã, không dùng ảnh bên thứ ba.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style id="page-size-style">@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Kế hoạch và tranh tô màu</h1>
+      <nav class="lang-nav" aria-label="Ngôn ngữ">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="./" hreflang="vi" aria-current="page">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Chọn mẫu và khổ giấy, xem trước rồi in hoặc lưu PDF. Dành cho phụ huynh và giáo viên cần trang luyện tập để trống.</p>
+
+    <p class="notice">Các trang in này là tham khảo lập kế hoạch và hoạt động chung, không phải lời khuyên y tế, giáo dục hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+
+    <section class="card" id="printables-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Chọn mẫu</h2>
+      <div class="choice-row" role="group" aria-label="Mẫu">
+        <button type="button" data-template="weekly" aria-pressed="true">Kế hoạch tuần</button>
+        <button type="button" data-template="daily" aria-pressed="false">Việc trong ngày</button>
+        <button type="button" data-template="habit" aria-pressed="false">Thói quen 30 ngày</button>
+        <button type="button" data-template="tracker" aria-pressed="false">Nước / đứng dậy / nghỉ</button>
+        <button type="button" data-template="coloring" aria-pressed="false">Tranh tô màu</button>
+      </div>
+      <p class="hint">Khổ giấy</p>
+      <div class="choice-row" role="group" aria-label="Giấy">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button>
+        <button type="button" data-paper="letter" aria-pressed="false">Letter</button>
+      </div>
+      <div class="field">
+        <label for="label-lang">Ngôn ngữ nhãn</label>
+        <p class="hint" id="label-hint">Chữ thứ và tiêu đề khi in dùng ngôn ngữ này, có thể khác ngôn ngữ trang.</p>
+        <select id="label-lang" name="label-lang" aria-describedby="label-hint">
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi" selected>Tiếng Việt</option>
+          <option value="tl">Tagalog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sheet-title">Tiêu đề (không bắt buộc)</label>
+        <p class="hint" id="title-hint">Để trống để dùng tên mẫu. Tối đa 80 ký tự.</p>
+        <div class="input-row">
+          <input id="sheet-title" name="sheet-title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-hint title-error">
+        </div>
+        <p class="error" id="title-error" hidden></p>
+      </div>
+      <div id="coloring-fields" hidden>
+        <p class="hint">Mẫu tô màu</p>
+        <div class="choice-row" role="group" aria-label="Mẫu hình">
+        <button type="button" data-pattern="mandala" aria-pressed="true">Mandala</button>
+        <button type="button" data-pattern="geometric" aria-pressed="false">Hình học</button>
+        <button type="button" data-pattern="flower" aria-pressed="false">Hoa</button>
+        <button type="button" data-pattern="star" aria-pressed="false">Ngôi sao</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="new-pattern-btn">Mẫu hình mới</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="preview-btn">Cập nhật xem trước</button>
+        <button type="button" class="btn-primary" id="print-btn">In / Lưu thành PDF</button>
+      </div>
+      <p class="notice">Các trang in này là tham khảo lập kế hoạch và hoạt động chung, không phải lời khuyên y tế, giáo dục hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+    </section>
+
+    <section class="card" id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title">Xem trước</h2>
+      <p class="hint">Kiểm tra trang trên màn hình rồi in. Trên điện thoại và máy tính, dùng tùy chọn Lưu thành PDF của trình duyệt.</p>
+      <div class="preview-frame" id="preview-sheet" tabindex="-1"></div>
+      <p class="live-note" id="preview-status" role="status"></p>
+      <p class="notice">Các trang in này là tham khảo lập kế hoạch và hoạt động chung, không phải lời khuyên y tế, giáo dục hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Tùy chọn</h2>
+      <p class="hint">Mẫu, khổ giấy, ngôn ngữ nhãn, tiêu đề và mẫu hình có thể lưu trên trình duyệt của thiết bị này. Không tải lên.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">Xóa tùy chọn</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Cách dùng</h2>
+      <ol>
+        <li>Chọn kế hoạch tuần, việc trong ngày, bảng thói quen 30 ngày, theo dõi nước / đứng dậy / nghỉ, hoặc tranh tô màu.</li>
+        <li>Chọn A4 hoặc Letter, và ngôn ngữ cho nhãn in.</li>
+        <li>Có thể điền tiêu đề. Với tranh tô màu, chọn mẫu hình hoặc bấm Mẫu hình mới.</li>
+        <li>Kiểm tra bố cục ở phần xem trước.</li>
+        <li>Bấm In / Lưu thành PDF, rồi chọn máy in hoặc Lưu thành PDF.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Hình tô màu lấy từ đâu?</summary>
+          <p>Trang này vẽ mọi hình bằng mã với hình tròn, đường thẳng và đa giác. Không dùng ảnh, phông chữ hay clip art của bên thứ ba.</p>
+        </details>
+        <details>
+          <summary>Làm sao lưu PDF?</summary>
+          <p>Bấm In / Lưu thành PDF, rồi đổi đích thành Lưu thành PDF. Khổ giấy nên khớp với lựa chọn trên trang này.</p>
+        </details>
+        <details>
+          <summary>Tùy chọn được lưu ở đâu?</summary>
+          <p>Mẫu, khổ giấy, ngôn ngữ nhãn, tiêu đề và mẫu hình nằm trong localStorage của thiết bị này. Dùng Xóa tùy chọn để xóa. Công cụ này không tải chúng lên.</p>
+        </details>
+        <details>
+          <summary>Đây có phải lời khuyên y tế hay giảng dạy không?</summary>
+          <p>Không. Đây là trang in để trống và tranh tô màu, không phải lời khuyên y tế, giáo dục hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Tài nguyên liên quan</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Xem gợi ý sản phẩm làm việc tại nhà</a></li>
+        <li><a href="https://chienhomeoffice.com/vi/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Xem gợi ý sản phẩm khi ngồi lâu</a></li>
+        <li><a href="https://chienhomeoffice.com/vi/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Xem gợi ý sản phẩm ngủ và nghỉ</a></li>
+      </ul>
+      <p class="disclosure">Các trang được liên kết ở đây có link affiliate: nếu bạn mua qua các link đó, mình có thể nhận được hoa hồng. Thông số và giá theo trang sản phẩm.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Quyền riêng tư: tùy chọn chỉ nằm trên trình duyệt. Trang kế hoạch và tranh tô màu được tạo trên thiết bị. Không có dữ liệu cá nhân được tải lên.</p>
+      <p>Tuyên bố miễn trừ: Các trang in này là tham khảo lập kế hoạch và hoạt động chung, không phải lời khuyên y tế, giáo dục hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+      <p class="cross-link"><a href="../../vi/">Máy tính chiều cao bàn và ghế</a></p>
+      <p class="cross-link"><a href="../../sit-break-reminder/vi/">Nhắc nghỉ khi ngồi lâu</a></p>
+      <p class="disclosure">Các trang được liên kết ở đây có link affiliate: nếu bạn mua qua các link đó, mình có thể nhận được hoa hồng. Thông số và giá theo trang sản phẩm.</p>
+      <p><a href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/patterns.js"></script>
+  <script src="../js/templates.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

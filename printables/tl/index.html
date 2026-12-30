@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gumawa ng planner at coloring page | A4 at Letter</title>
+  <meta name="description" content="Pumili ng lingguhang planner, pang-araw-araw na gagawin, 30-araw na habit tracker, talaan ng tubig tayo pahinga, o orihinal na coloring page. I-preview, saka mag-print o mag-save bilang PDF. Ang mga pattern ay iginuhit ng code, walang larawan mula sa iba.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style id="page-size-style">@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lumaktaw sa pangunahing nilalaman</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Planner at coloring page</h1>
+      <nav class="lang-nav" aria-label="Wika">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="./" hreflang="tl" aria-current="page">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Pumili ng template at laki ng papel, i-preview ang sheet, saka mag-print o mag-save bilang PDF. Para sa mga magulang at guro na kailangan ng blangkong practice page.</p>
+
+    <p class="notice">Pangkalahatang papel para sa pagpaplano at gawain lamang ang mga printableng ito. Hindi ito medikal, pang-edukasyon, o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+
+    <section class="card" id="printables-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Pumili ng template</h2>
+      <div class="choice-row" role="group" aria-label="Template">
+        <button type="button" data-template="weekly" aria-pressed="true">Lingguhang planner</button>
+        <button type="button" data-template="daily" aria-pressed="false">Pang-araw-araw na gagawin</button>
+        <button type="button" data-template="habit" aria-pressed="false">30-araw na habit</button>
+        <button type="button" data-template="tracker" aria-pressed="false">Tubig / tayo / pahinga</button>
+        <button type="button" data-template="coloring" aria-pressed="false">Coloring page</button>
+      </div>
+      <p class="hint">Laki ng papel</p>
+      <div class="choice-row" role="group" aria-label="Papel">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button>
+        <button type="button" data-paper="letter" aria-pressed="false">Letter</button>
+      </div>
+      <div class="field">
+        <label for="label-lang">Wika ng label</label>
+        <p class="hint" id="label-hint">Ang naka-print na araw at heading ay gagamit ng wikang ito, at puwedeng iba sa wika ng page.</p>
+        <select id="label-lang" name="label-lang" aria-describedby="label-hint">
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="tl" selected>Tagalog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sheet-title">Pamagat (opsyonal)</label>
+        <p class="hint" id="title-hint">Iwanang blangko para gamitin ang pangalan ng template. Hanggang 80 character.</p>
+        <div class="input-row">
+          <input id="sheet-title" name="sheet-title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-hint title-error">
+        </div>
+        <p class="error" id="title-error" hidden></p>
+      </div>
+      <div id="coloring-fields" hidden>
+        <p class="hint">Pattern ng pangkulay</p>
+        <div class="choice-row" role="group" aria-label="Pattern">
+        <button type="button" data-pattern="mandala" aria-pressed="true">Mandala</button>
+        <button type="button" data-pattern="geometric" aria-pressed="false">Geometriko</button>
+        <button type="button" data-pattern="flower" aria-pressed="false">Bulaklak</button>
+        <button type="button" data-pattern="star" aria-pressed="false">Bituin</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="new-pattern-btn">Bagong pattern</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="preview-btn">I-update ang preview</button>
+        <button type="button" class="btn-primary" id="print-btn">I-print / I-save bilang PDF</button>
+      </div>
+      <p class="notice">Pangkalahatang papel para sa pagpaplano at gawain lamang ang mga printableng ito. Hindi ito medikal, pang-edukasyon, o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+    </section>
+
+    <section class="card" id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title">Preview</h2>
+      <p class="hint">Suriin ang sheet sa screen, saka mag-print. Sa telepono at computer, gamitin ang Save as PDF ng browser.</p>
+      <div class="preview-frame" id="preview-sheet" tabindex="-1"></div>
+      <p class="live-note" id="preview-status" role="status"></p>
+      <p class="notice">Pangkalahatang papel para sa pagpaplano at gawain lamang ang mga printableng ito. Hindi ito medikal, pang-edukasyon, o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Mga preference</h2>
+      <p class="hint">Ang template, papel, wika ng label, pamagat, at pattern ay puwedeng manatili sa browser ng device na ito. Hindi ina-upload.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">I-clear ang mga preference</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Paano gamitin</h2>
+      <ol>
+        <li>Pumili ng lingguhang planner, pang-araw-araw na gagawin, 30-araw na habit tracker, talaan ng tubig / tayo / pahinga, o coloring page.</li>
+        <li>Pumili ng A4 o Letter, at ng wika para sa mga naka-print na label.</li>
+        <li>Maglagay ng pamagat kung gusto. Sa coloring page, pumili ng pattern o pindutin ang Bagong pattern.</li>
+        <li>Suriin ang layout sa preview.</li>
+        <li>Pindutin ang I-print / I-save bilang PDF, saka pumili ng printer o Save as PDF.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Mga madalas itanong</h2>
+        <details>
+          <summary>Saan galing ang mga drawing sa coloring page?</summary>
+          <p>Iginuguhit ng code ng page na ito ang bawat hugis gamit ang bilog, linya, at polygon. Walang larawan, font, o clip art mula sa iba.</p>
+        </details>
+        <details>
+          <summary>Paano mag-save ng PDF?</summary>
+          <p>Pindutin ang I-print / I-save bilang PDF, saka palitan ang destination sa Save as PDF. Itugma ang laki ng papel sa pinili sa page na ito.</p>
+        </details>
+        <details>
+          <summary>Saan naka-store ang mga preference?</summary>
+          <p>Ang template, papel, wika ng label, pamagat, at pattern ay nasa localStorage ng device na ito. Gamitin ang I-clear ang mga preference para burahin. Hindi ito ina-upload ng tool.</p>
+        </details>
+        <details>
+          <summary>Medikal o pangturo bang payo ito?</summary>
+          <p>Hindi. Blangkong printable sheet at coloring page lamang ang mga ito. Hindi ito medikal, pang-edukasyon, o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Kaugnay na sanggunian</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/tl?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Tingnan ang mga produktong rekomendasyon sa home office</a></li>
+        <li><a href="https://chienhomeoffice.com/tl/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Tingnan ang mga produktong rekomendasyon sa matagal na pag-upo</a></li>
+        <li><a href="https://chienhomeoffice.com/tl/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">Tingnan ang mga produktong rekomendasyon sa tulog at pahinga</a></li>
+      </ul>
+      <p class="disclosure">May affiliate link sa mga page na naka-link dito: kapag bumili ka gamit ang mga link na iyon, maaaring makatanggap ako ng komisyon. Ang specs at presyo ay ayon sa product page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privacy: nananatili sa browser mo ang mga preference. Ginagawa sa device ang planner at coloring page. Walang personal na data na ina-upload.</p>
+      <p>Disclaimer: Pangkalahatang papel para sa pagpaplano at gawain lamang ang mga printableng ito. Hindi ito medikal, pang-edukasyon, o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+      <p class="cross-link"><a href="../../tl/">Calculator ng taas ng mesa at upuan</a></p>
+      <p class="cross-link"><a href="../../sit-break-reminder/tl/">Paalala sa pahinga mula sa pag-upo</a></p>
+      <p class="disclosure">May affiliate link sa mga page na naka-link dito: kapag bumili ka gamit ang mga link na iyon, maaaring makatanggap ako ng komisyon. Ang specs at presyo ay ayon sa product page.</p>
+      <p><a href="https://chienhomeoffice.com/tl?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/patterns.js"></script>
+  <script src="../js/templates.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
