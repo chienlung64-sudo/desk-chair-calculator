@@ -1,6 +1,6 @@
 # Free home-office tools
 
-This repository provides two static tools that run in the browser. Calculation and countdown stay on the device. There is no build step, backend, or analytics.
+This repository provides three static tools that run in the browser. Calculation, countdown, and printable sheets stay on the device. There is no build step, backend, or analytics.
 
 ## Tools
 
@@ -8,6 +8,8 @@ This repository provides two static tools that run in the browser. Calculation a
    Use it now: https://chienlung64-sudo.github.io/desk-chair-calculator/
 2. **Sit and break reminder** — Choose 30, 45, 50, 60, or a custom 5 to 120 minutes. When time is up, the page reminds you to stand, stretch, or look far away. You can download a calendar reminder with no personal data.  
    Use it now: https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/
+3. **Printable planner and coloring pages** — Choose a weekly planner, daily to-do, 30-day habit tracker, water / stand-up / break tracker, or original coloring page. Preview, then print A4 or Letter, or save as PDF.  
+   Use it now: https://chienlung64-sudo.github.io/desk-chair-calculator/printables/
 
 (These URLs become public after GitHub Pages is enabled in the repository settings.)
 
@@ -75,7 +77,40 @@ Local tests:
 node sit-break-reminder/tests/timer.test.js
 ```
 
-Local preview: from the project root run `python3 -m http.server 8080`, then open `http://localhost:8080/` and `http://localhost:8080/sit-break-reminder/`.
+---
+
+# Printable planner and coloring pages
+
+Choose a template and paper size, preview the sheet, then print or save as PDF. Made for parents and teachers who need blank practice pages.
+
+**Use it now:** https://chienlung64-sudo.github.io/desk-chair-calculator/printables/
+
+## Features
+
+- Weekly planner, daily to-do, 30-day habit tracker, and water / stand-up / break tracker
+- Original coloring pages: mandala, geometric, flower, and star patterns drawn as SVG in code
+- A4 or Letter; print from the browser or save as PDF
+- Label language can differ from the page language; optional title
+- No third-party images, fonts, or clip art; system fonts only
+- Preferences can stay in localStorage, with a clear button
+- Static pages in six languages
+- Each printed page ends with a short footer in the chosen label language
+
+See [printables/docs/templates.md](printables/docs/templates.md) for template and pattern notes.
+
+## Usage terms
+
+Generated planners and coloring pages are for home and your own classroom use only. Do not resell, upload, or share the files. Not for paid courses, cram schools, or tutoring centers.
+
+The code is MIT-licensed. MIT covers the code, not the terms for printed output.
+
+Local tests:
+
+```bash
+node printables/tests/printables.test.js
+```
+
+Local preview: from the project root run `python3 -m http.server 8080`, then open `http://localhost:8080/`, `http://localhost:8080/sit-break-reminder/`, and `http://localhost:8080/printables/`.
 
 ## Privacy and disclaimer
 
@@ -83,7 +118,9 @@ Calculator measurements are calculated in the browser only. They are not uploade
 
 The reminder stores only the interval and sound setting in this browser. The calendar file is downloaded by the user and contains only a repeating reminder, with no personal data.
 
-These tools give general reference prompts. They are not medical or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.
+Planner sheets and coloring pages are created on the device. Preferences stay in this browser and are not uploaded.
+
+These tools give general reference prompts. They are not medical or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help. The planner and coloring pages are also not educational or professional advice.
 
 ## Related resources
 
@@ -94,7 +131,7 @@ These tools give general reference prompts. They are not medical or professional
 - Vietnamese: https://chienhomeoffice.com/vi?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 - Tagalog: https://chienhomeoffice.com/tl?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 
-For the sit-break reminder, change `utm_campaign` to `sit-break-reminder`. Each language’s `/sitting` and `/sleep` pages are sitting and sleep product picks.
+For the sit-break reminder, change `utm_campaign` to `sit-break-reminder`. For the printable planner, change `utm_campaign` to `printables`. Each language’s `/sitting` and `/sleep` pages are sitting and sleep product picks.
 
 ## Disclosure
 
@@ -106,4 +143,6 @@ Please use this repository’s Issues. Do not post personal data, contact detail
 
 ## License
 
-[MIT](LICENSE) © 2026 Chien Home Office
+Code: [MIT](LICENSE) © 2026 Chien Home Office
+
+MIT covers the code only. Printed files from the planner and coloring-page generator stay under the usage terms above.

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable planner and coloring pages | A4 and Letter</title>
+  <meta name="description" content="Choose a weekly planner, daily to-do, 30-day habit tracker, water stand-up break tracker, or original coloring page. Preview, then print or save as PDF. Patterns are drawn in code, with no third-party images.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style id="page-size-style">@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Printable planner and coloring pages</h1>
+      <nav class="lang-nav" aria-label="Language">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="./" hreflang="en" aria-current="page">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Pick a template and paper size, preview the sheet, then print or save as PDF. Made for parents and teachers who need blank practice pages.</p>
+
+    <p class="notice">These printables are general planning and activity sheets. They are not medical, educational, or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+
+    <section class="card" id="printables-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Choose a template</h2>
+      <div class="choice-row" role="group" aria-label="Template">
+        <button type="button" data-template="weekly" aria-pressed="true">Weekly planner</button>
+        <button type="button" data-template="daily" aria-pressed="false">Daily to-do</button>
+        <button type="button" data-template="habit" aria-pressed="false">30-day habit tracker</button>
+        <button type="button" data-template="tracker" aria-pressed="false">Water / stand-up / break</button>
+        <button type="button" data-template="coloring" aria-pressed="false">Coloring page</button>
+      </div>
+      <p class="hint">Paper size</p>
+      <div class="choice-row" role="group" aria-label="Paper">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button>
+        <button type="button" data-paper="letter" aria-pressed="false">Letter</button>
+      </div>
+      <div class="field">
+        <label for="label-lang">Label language</label>
+        <p class="hint" id="label-hint">Printed weekday and heading text uses this language, which can differ from the page language.</p>
+        <select id="label-lang" name="label-lang" aria-describedby="label-hint">
+          <option value="zh-TW">繁體中文</option>
+          <option value="en" selected>English</option>
+          <option value="ja">日本語</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="tl">Tagalog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sheet-title">Title (optional)</label>
+        <p class="hint" id="title-hint">Leave blank to use the template name. Up to 80 characters.</p>
+        <div class="input-row">
+          <input id="sheet-title" name="sheet-title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-hint title-error">
+        </div>
+        <p class="error" id="title-error" hidden></p>
+      </div>
+      <div id="coloring-fields" hidden>
+        <p class="hint">Coloring pattern</p>
+        <div class="choice-row" role="group" aria-label="Pattern">
+        <button type="button" data-pattern="mandala" aria-pressed="true">Mandala</button>
+        <button type="button" data-pattern="geometric" aria-pressed="false">Geometric</button>
+        <button type="button" data-pattern="flower" aria-pressed="false">Flower</button>
+        <button type="button" data-pattern="star" aria-pressed="false">Star</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="new-pattern-btn">New pattern</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="preview-btn">Update preview</button>
+        <button type="button" class="btn-primary" id="print-btn">Print / Save as PDF</button>
+      </div>
+      <p class="notice">These printables are general planning and activity sheets. They are not medical, educational, or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+    </section>
+
+    <section class="card" id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title">Preview</h2>
+      <p class="hint">Check the sheet on screen, then print. On phones and computers, use the browser’s Save as PDF option.</p>
+      <div class="preview-frame" id="preview-sheet" tabindex="-1"></div>
+      <p class="live-note" id="preview-status" role="status"></p>
+      <p class="notice">These printables are general planning and activity sheets. They are not medical, educational, or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Preferences</h2>
+      <p class="hint">Template, paper, label language, title, and pattern can stay in this browser on this device. They are not uploaded.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">Clear preferences</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="terms-title">
+      <h2 id="terms-title">Usage terms</h2>
+      <p>Generated planners and coloring pages are for home and your own classroom use only. Do not resell, upload, or share the files. Not for paid courses, cram schools, or tutoring centers.</p>
+      <p>The code is MIT-licensed. MIT covers the code, not the terms for printed output.</p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">How to use</h2>
+      <ol>
+        <li>Choose a weekly planner, daily to-do, 30-day habit tracker, water / stand-up / break tracker, or coloring page.</li>
+        <li>Choose A4 or Letter, and the language for printed labels.</li>
+        <li>Optionally add a title. For coloring pages, pick a pattern or press New pattern.</li>
+        <li>Check the layout in the preview.</li>
+        <li>Press Print / Save as PDF, then choose a printer or Save as PDF in the dialog.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Where do the coloring drawings come from?</summary>
+          <p>This page draws every shape in code with circles, lines, and polygons. There are no third-party images, fonts, or clip art.</p>
+        </details>
+        <details>
+          <summary>How do I save a PDF?</summary>
+          <p>Press Print / Save as PDF, then set the destination to Save as PDF. Match the paper size to the choice on this page.</p>
+        </details>
+        <details>
+          <summary>Where are preferences stored?</summary>
+          <p>Template, paper, label language, title, and pattern stay in this device’s localStorage. Use Clear preferences to remove them. This tool does not upload them.</p>
+        </details>
+        <details>
+          <summary>Is this medical or teaching advice?</summary>
+          <p>No. These are blank printable sheets and coloring pages. They are not medical, educational, or professional advice and do not replace a professional assessment.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Related resources</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">See home-office product picks</a></li>
+        <li><a href="https://chienhomeoffice.com/en/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">See sitting product picks</a></li>
+        <li><a href="https://chienhomeoffice.com/en/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">See sleep and rest product picks</a></li>
+      </ul>
+      <p class="disclosure">The pages linked here contain affiliate links. If you buy through them, I may earn a commission. Specs and prices are as shown on each product page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privacy: preferences stay in your browser. Planner sheets and coloring pages are created on your device. No personal data is uploaded.</p>
+      <p>Disclaimer: These printables are general planning and activity sheets. They are not medical, educational, or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+      <p class="cross-link"><a href="../../en/">Desk and chair height calculator</a></p>
+      <p class="cross-link"><a href="../../sit-break-reminder/en/">Sit and break reminder</a></p>
+      <p class="disclosure">The pages linked here contain affiliate links. If you buy through them, I may earn a commission. Specs and prices are as shown on each product page.</p>
+      <p><a href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/patterns.js"></script>
+  <script src="../js/templates.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

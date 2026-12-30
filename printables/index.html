@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>計畫表與著色頁產生器｜可列印 A4 與 Letter</title>
+  <meta name="description" content="選擇週計畫、每日待辦、30 日習慣表、喝水起身休息紀錄或原創著色頁，預覽後列印或儲存成 PDF。圖樣由程式繪製，不含第三方圖檔。">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/printables/">
+  <link rel="stylesheet" href="css/styles.css">
+  <style id="page-size-style">@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">計畫表與著色頁</h1>
+      <nav class="lang-nav" aria-label="語言">
+      <a href="./" hreflang="zh-TW" aria-current="page">繁中</a>
+      <a href="en/" hreflang="en">EN</a>
+      <a href="ja/" hreflang="ja">日本語</a>
+      <a href="id/" hreflang="id">ID</a>
+      <a href="vi/" hreflang="vi">VI</a>
+      <a href="tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">選好範本與紙張後先預覽，再列印或儲存成 PDF。適合家長與老師準備空白練習頁。</p>
+
+    <p class="notice">本工具產生的計畫表與著色頁是一般列印參考，不是醫療、教育或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+
+    <section class="card" id="printables-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">選擇範本</h2>
+      <div class="choice-row" role="group" aria-label="範本">
+        <button type="button" data-template="weekly" aria-pressed="true">週計畫表</button>
+        <button type="button" data-template="daily" aria-pressed="false">每日待辦</button>
+        <button type="button" data-template="habit" aria-pressed="false">30 日習慣表</button>
+        <button type="button" data-template="tracker" aria-pressed="false">喝水／起身／休息</button>
+        <button type="button" data-template="coloring" aria-pressed="false">著色頁</button>
+      </div>
+      <p class="hint">紙張大小</p>
+      <div class="choice-row" role="group" aria-label="紙張">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button>
+        <button type="button" data-paper="letter" aria-pressed="false">Letter</button>
+      </div>
+      <div class="field">
+        <label for="label-lang">標籤語言</label>
+        <p class="hint" id="label-hint">列印出來的星期、待辦等文字使用這個語言，可以和頁面語言不同。</p>
+        <select id="label-lang" name="label-lang" aria-describedby="label-hint">
+          <option value="zh-TW" selected>繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="tl">Tagalog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sheet-title">標題（可選）</label>
+        <p class="hint" id="title-hint">空白時使用範本預設名稱。最多 80 個字。</p>
+        <div class="input-row">
+          <input id="sheet-title" name="sheet-title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-hint title-error">
+        </div>
+        <p class="error" id="title-error" hidden></p>
+      </div>
+      <div id="coloring-fields" hidden>
+        <p class="hint">著色圖樣</p>
+        <div class="choice-row" role="group" aria-label="圖樣">
+        <button type="button" data-pattern="mandala" aria-pressed="true">曼陀羅</button>
+        <button type="button" data-pattern="geometric" aria-pressed="false">幾何</button>
+        <button type="button" data-pattern="flower" aria-pressed="false">花朵</button>
+        <button type="button" data-pattern="star" aria-pressed="false">星星</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="new-pattern-btn">換一張圖樣</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="preview-btn">更新預覽</button>
+        <button type="button" class="btn-primary" id="print-btn">列印／儲存成 PDF</button>
+      </div>
+      <p class="notice">本工具產生的計畫表與著色頁是一般列印參考，不是醫療、教育或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+    </section>
+
+    <section class="card" id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title">預覽</h2>
+      <p class="hint">先在畫面上確認內容，再按列印。手機與電腦都可用瀏覽器的「另存為 PDF」。</p>
+      <div class="preview-frame" id="preview-sheet" tabindex="-1"></div>
+      <p class="live-note" id="preview-status" role="status"></p>
+      <p class="notice">本工具產生的計畫表與著色頁是一般列印參考，不是醫療、教育或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">偏好設定</h2>
+      <p class="hint">範本、紙張、標籤語言、標題與圖樣可存在這台裝置的瀏覽器裡，不會上傳。</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">清除偏好設定</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="terms-title">
+      <h2 id="terms-title">使用條款</h2>
+      <p>產生的計畫表與著色頁僅供家庭與自己任教的課堂使用。不得轉售，也不得上傳或分享這些檔案。不得用於付費課程、補習班或安親班。</p>
+      <p>程式碼採 MIT 授權。MIT 只涵蓋程式碼，不涵蓋列印成品的使用條款。</p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">使用方法</h2>
+      <ol>
+        <li>選擇週計畫表、每日待辦、30 日習慣表、喝水／起身／休息紀錄或著色頁。</li>
+        <li>選擇 A4 或 Letter，以及列印標籤要用的語言。</li>
+        <li>可選填標題。著色頁可再選圖樣，或按「換一張圖樣」。</li>
+        <li>在預覽區確認版面。</li>
+        <li>按「列印／儲存成 PDF」，在列印對話框選擇印表機或另存 PDF。</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+        <details>
+          <summary>著色頁的圖是從哪裡來的？</summary>
+          <p>全部由這個頁面的程式用圓、線條與幾何形狀畫出。沒有第三方圖片、字型或剪貼圖。</p>
+        </details>
+        <details>
+          <summary>如何存成 PDF？</summary>
+          <p>按「列印／儲存成 PDF」，在瀏覽器列印對話框把目的地改成另存為 PDF。紙張大小請與頁面上的選擇一致。</p>
+        </details>
+        <details>
+          <summary>偏好設定存在哪裡？</summary>
+          <p>範本、紙張、標籤語言、標題與圖樣存在這台裝置的 localStorage。可用「清除偏好設定」刪除。本工具不會上傳。</p>
+        </details>
+        <details>
+          <summary>這是醫療或教學建議嗎？</summary>
+          <p>不是。這些是一般列印用的空白表格與著色頁，不是醫療、教育或專業建議，也不能取代專業評估。</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">相關資源</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">查看居家辦公好物推薦</a></li>
+        <li><a href="https://chienhomeoffice.com/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">查看久坐相關好物推薦</a></li>
+        <li><a href="https://chienhomeoffice.com/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">查看睡眠休息相關好物推薦</a></li>
+      </ul>
+      <p class="disclosure">本頁連到的頁面含分潤連結，你透過那些連結購買，我可能獲得佣金。規格與價格以各商品頁面為準。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>隱私：偏好設定只存在你的瀏覽器。計畫表與著色頁都在裝置上產生，不會上傳個人資料。</p>
+      <p>免責聲明：本工具產生的計畫表與著色頁是一般列印參考，不是醫療、教育或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+      <p class="cross-link"><a href="../">桌椅高度計算器</a></p>
+      <p class="cross-link"><a href="../sit-break-reminder/">久坐休息提醒</a></p>
+      <p class="disclosure">本頁連到的頁面含分潤連結，你透過那些連結購買，我可能獲得佣金。規格與價格以各商品頁面為準。</p>
+      <p><a href="https://chienhomeoffice.com/?utm_source=github-pages&utm_medium=referral&utm_campaign=printables">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="js/patterns.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
