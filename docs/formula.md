@@ -1,8 +1,8 @@
 # 計算公式 / Formula
 
-本工具使用簡化參考公式，不是醫療或復健建議。
+本工具的結果是簡化的參考值，不是醫療或人因工程專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。
 
-This tool uses simplified reference formulas. It is not medical advice.
+The results are simplified reference values. They are not medical or professional ergonomic advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.
 
 ## 輸入 / Inputs
 

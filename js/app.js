@@ -120,7 +120,6 @@
       html += "</div>";
     }
 
-    html += '<p class="formula-note">' + pack.formulaNote + "</p>";
     resultsBody.innerHTML = html;
     results.hidden = false;
     results.focus();
