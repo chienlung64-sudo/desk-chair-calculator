@@ -38,7 +38,7 @@ Local preview: from the project root run `python3 -m http.server 8080`, then ope
 
 Measurements are calculated in the browser only. They are not uploaded, and this tool does not store them.
 
-Results are simplified reference values, not medical advice. If you have pain, an injury, or special needs, seek professional help.
+The results are simplified reference values. They are not medical or professional ergonomic advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.
 
 ## Related resources
 
