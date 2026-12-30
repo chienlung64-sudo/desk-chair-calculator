@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>久坐休息提醒｜定時起身與看遠方</title>
+  <meta name="description" content="設定 30、45、50、60 或自訂 5 到 120 分鐘，時間到提醒起身、伸展或看遠方。可下載不含個資的行事曆提醒。">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">久坐休息提醒</h1>
+      <nav class="lang-nav" aria-label="語言">
+      <a href="./" hreflang="zh-TW" aria-current="page">繁中</a>
+      <a href="en/" hreflang="en">EN</a>
+      <a href="ja/" hreflang="ja">日本語</a>
+      <a href="id/" hreflang="id">ID</a>
+      <a href="vi/" hreflang="vi">VI</a>
+      <a href="tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">設定間隔後開始倒數，時間到會提醒你起身、伸展或看遠方。</p>
+
+    <p class="notice">本工具的提醒是一般作息參考，不是醫療或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+    <p class="notice">手機鎖屏或瀏覽器在背景時，網頁提醒可能延遲。需要較穩定的提醒，請下載行事曆檔。</p>
+
+    <section class="card" id="timer-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">設定間隔</h2>
+      <div class="preset-row" role="group" aria-label="預設分鐘">
+        <button type="button" data-minutes="30" aria-pressed="false">30</button>
+        <button type="button" data-minutes="45" aria-pressed="true">45</button>
+        <button type="button" data-minutes="50" aria-pressed="false">50</button>
+        <button type="button" data-minutes="60" aria-pressed="false">60</button>
+      </div>
+      <div class="field">
+        <label for="custom-minutes">自訂分鐘（5–120）</label>
+        <p class="hint" id="custom-hint">若不使用預設，可輸入 5 到 120 的整數。</p>
+        <div class="input-row">
+          <input id="custom-minutes" name="custom-minutes" type="text" inputmode="numeric" autocomplete="off" aria-describedby="custom-hint custom-error">
+          <span class="unit-suffix">分鐘</span>
+        </div>
+        <p class="error" id="custom-error" hidden></p>
+      </div>
+
+      <h2 id="timer-title">倒數</h2>
+      <p class="countdown" id="countdown" aria-hidden="true">45:00</p>
+      <p class="status-line" id="timer-status" role="status"> </p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="start-btn">開始</button>
+        <button type="button" id="pause-btn" hidden>暫停</button>
+        <button type="button" class="btn-primary" id="resume-btn" hidden>繼續</button>
+        <button type="button" id="reset-btn">重設</button>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="sound-btn" aria-pressed="false">聲音：關</button>
+        <button type="button" id="notify-btn">開啟瀏覽器通知</button>
+      </div>
+      <p class="hint" id="notify-hint">只有在你按下按鈕後，才會詢問通知權限。不允許時仍會顯示畫面提醒。</p>
+      <p class="live-note" id="notify-status" role="status"></p>
+      <p class="notice">本工具的提醒是一般作息參考，不是醫療或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+    </section>
+
+    <section class="card reminder" id="reminder" hidden tabindex="-1" aria-labelledby="reminder-title" aria-live="polite">
+      <h2 id="reminder-title">該休息了</h2>
+      <p>請起身活動一下。</p>
+      <p class="reminder-tip" id="reminder-tip"></p>
+      <p class="notice">本工具的提醒是一般作息參考，不是醫療或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="next-btn">開始下一輪</button>
+        <button type="button" id="dismiss-btn">知道了</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">行事曆提醒</h2>
+      <p class="hint">下載重複休息提醒。檔案不含姓名、電子郵件或其他個人資料。</p>
+      <div class="actions">
+        <button type="button" id="ics-btn">下載 .ics 行事曆檔</button>
+      </div>
+      <p class="live-note" id="ics-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">偏好設定</h2>
+      <p class="hint">間隔與聲音開關會存在這台裝置的瀏覽器裡，不會上傳。</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">清除偏好設定</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">使用方法</h2>
+      <ol>
+        <li>選擇 30、45、50、60 分鐘，或輸入 5 到 120 的自訂分鐘。</li>
+        <li>按「開始」。可用「暫停」「繼續」「重設」。</li>
+        <li>時間到會出現畫面提醒，並給一個簡短伸展或看遠方提示。</li>
+        <li>聲音預設關閉，需要時再打開。</li>
+        <li>若需要鎖屏後仍較穩定的提醒，請下載行事曆檔並匯入日曆。</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+        <details>
+          <summary>為什麼倒數有時看起來停住？</summary>
+          <p>倒數是用結束時間減去目前時間計算。切回頁面時會重新校正。手機鎖屏或瀏覽器在背景時，網頁提醒仍可能延遲。</p>
+        </details>
+        <details>
+          <summary>會自動跳出通知嗎？</summary>
+          <p>不會在開啟頁面時詢問。只有你按下「開啟瀏覽器通知」後才會詢問權限。若瀏覽器不支援或你拒絕，時間到仍會顯示畫面提醒。</p>
+        </details>
+        <details>
+          <summary>偏好設定存在哪裡？</summary>
+          <p>間隔與聲音開關存在這台裝置的 localStorage。可用「清除偏好設定」刪除。行事曆檔由你自行下載，本工具不會上傳。</p>
+        </details>
+        <details>
+          <summary>這是醫療建議嗎？</summary>
+          <p>不是。提醒只是一般作息參考，不是醫療或專業建議，也不能取代專業評估。</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">相關資源</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">居家辦公好物與人體工學介紹</a></li>
+        <li><a href="https://chienhomeoffice.com/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">看久坐相關好物推薦</a></li>
+        <li><a href="https://chienhomeoffice.com/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">看睡眠休息相關好物推薦</a></li>
+      </ul>
+      <p class="disclosure">本頁連到的頁面含分潤連結，你透過那些連結購買，我可能獲得佣金。規格與價格以各商品頁面為準。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>隱私：間隔與聲音偏好只存在你的瀏覽器。倒數與行事曆檔都在裝置上產生，不會上傳個人資料。</p>
+      <p>免責聲明：本工具的提醒是一般作息參考，不是醫療或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+      <p class="cross-link"><a href="../">桌椅高度計算器</a></p>
+      <p class="disclosure">本頁連到的頁面含分潤連結，你透過那些連結購買，我可能獲得佣金。規格與價格以各商品頁面為準。</p>
+      <p><a href="https://chienhomeoffice.com/?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="js/timer.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

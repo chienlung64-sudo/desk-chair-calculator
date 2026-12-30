@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sit and break reminder | Stand up and look away on a timer</title>
+  <meta name="description" content="Choose 30, 45, 50, 60, or a custom 5 to 120 minutes. When time is up, the page reminds you to stand, stretch, or look far away. You can download a calendar reminder with no personal data.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Sit and break reminder</h1>
+      <nav class="lang-nav" aria-label="Language">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="./" hreflang="en" aria-current="page">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Set an interval, start the countdown, and get a reminder to stand up, stretch, or look far away.</p>
+
+    <p class="notice">These reminders are general routine prompts. They are not medical or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+    <p class="notice">Phone lock screens and backgrounded browsers may delay page reminders. For a steadier reminder, download the calendar file.</p>
+
+    <section class="card" id="timer-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Set the interval</h2>
+      <div class="preset-row" role="group" aria-label="Preset minutes">
+        <button type="button" data-minutes="30" aria-pressed="false">30</button>
+        <button type="button" data-minutes="45" aria-pressed="true">45</button>
+        <button type="button" data-minutes="50" aria-pressed="false">50</button>
+        <button type="button" data-minutes="60" aria-pressed="false">60</button>
+      </div>
+      <div class="field">
+        <label for="custom-minutes">Custom minutes (5–120)</label>
+        <p class="hint" id="custom-hint">If you do not use a preset, enter a whole number from 5 to 120.</p>
+        <div class="input-row">
+          <input id="custom-minutes" name="custom-minutes" type="text" inputmode="numeric" autocomplete="off" aria-describedby="custom-hint custom-error">
+          <span class="unit-suffix">min</span>
+        </div>
+        <p class="error" id="custom-error" hidden></p>
+      </div>
+
+      <h2 id="timer-title">Countdown</h2>
+      <p class="countdown" id="countdown" aria-hidden="true">45:00</p>
+      <p class="status-line" id="timer-status" role="status"> </p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="start-btn">Start</button>
+        <button type="button" id="pause-btn" hidden>Pause</button>
+        <button type="button" class="btn-primary" id="resume-btn" hidden>Resume</button>
+        <button type="button" id="reset-btn">Reset</button>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="sound-btn" aria-pressed="false">Sound: off</button>
+        <button type="button" id="notify-btn">Enable browser notifications</button>
+      </div>
+      <p class="hint" id="notify-hint">Notification permission is asked only after you tap the button. If you decline, the on-screen reminder still appears.</p>
+      <p class="live-note" id="notify-status" role="status"></p>
+      <p class="notice">These reminders are general routine prompts. They are not medical or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+    </section>
+
+    <section class="card reminder" id="reminder" hidden tabindex="-1" aria-labelledby="reminder-title" aria-live="polite">
+      <h2 id="reminder-title">Time for a break</h2>
+      <p>Please stand up and move a little.</p>
+      <p class="reminder-tip" id="reminder-tip"></p>
+      <p class="notice">These reminders are general routine prompts. They are not medical or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="next-btn">Start next round</button>
+        <button type="button" id="dismiss-btn">Got it</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Calendar reminder</h2>
+      <p class="hint">Download a repeating break reminder. The file has no name, email, or other personal data.</p>
+      <div class="actions">
+        <button type="button" id="ics-btn">Download .ics calendar file</button>
+      </div>
+      <p class="live-note" id="ics-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Preferences</h2>
+      <p class="hint">The interval and sound setting stay in this browser on this device. They are not uploaded.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">Clear preferences</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">How to use</h2>
+      <ol>
+        <li>Choose 30, 45, 50, or 60 minutes, or enter a custom value from 5 to 120.</li>
+        <li>Press Start. Use Pause, Resume, and Reset as needed.</li>
+        <li>When time is up, an on-screen reminder appears with a short stretch or look-away tip.</li>
+        <li>Sound is off by default. Turn it on if you want a beep.</li>
+        <li>If you need a steadier reminder after locking the phone, download the calendar file and import it.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Why does the countdown sometimes look frozen?</summary>
+          <p>Remaining time is the end timestamp minus the current time. The page recalculates when you come back. Phone lock screens and backgrounded browsers may still delay the reminder.</p>
+        </details>
+        <details>
+          <summary>Will a notification appear automatically?</summary>
+          <p>The page does not ask on load. Permission is requested only after you press Enable browser notifications. If the browser does not support notifications or you decline, the on-screen reminder still appears.</p>
+        </details>
+        <details>
+          <summary>Where are preferences stored?</summary>
+          <p>The interval and sound setting are stored in this device’s localStorage. Use Clear preferences to remove them. You download the calendar file yourself; this tool does not upload it.</p>
+        </details>
+        <details>
+          <summary>Is this medical advice?</summary>
+          <p>No. The reminders are general routine prompts. They are not medical or professional advice and do not replace a professional assessment.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Related resources</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Home-office picks and ergonomic guidance</a></li>
+        <li><a href="https://chienhomeoffice.com/en/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">See sitting product picks</a></li>
+        <li><a href="https://chienhomeoffice.com/en/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">See sleep and rest product picks</a></li>
+      </ul>
+      <p class="disclosure">The pages linked here contain affiliate links. If you buy through them, I may earn a commission. Specs and prices are as shown on each product page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privacy: interval and sound preferences stay in your browser. The countdown and calendar file are created on your device. No personal data is uploaded.</p>
+      <p>Disclaimer: These reminders are general routine prompts. They are not medical or professional advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
+      <p class="cross-link"><a href="../../en/">Desk and chair height calculator</a></p>
+      <p class="disclosure">The pages linked here contain affiliate links. If you buy through them, I may earn a commission. Specs and prices are as shown on each product page.</p>
+      <p><a href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/timer.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

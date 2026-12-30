@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengingat istirahat duduk | Berdiri dan melihat jauh sesuai timer</title>
+  <meta name="description" content="Pilih 30, 45, 50, 60, atau 5 sampai 120 menit. Saat waktu habis, halaman mengingatkan untuk berdiri, meregang, atau melihat jauh. Anda dapat mengunduh pengingat kalender tanpa data pribadi.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Pengingat istirahat duduk</h1>
+      <nav class="lang-nav" aria-label="Bahasa">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="./" hreflang="id" aria-current="page">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Atur interval, mulai hitungan mundur, dan dapatkan pengingat untuk berdiri, meregang, atau melihat jauh.</p>
+
+    <p class="notice">Pengingat ini adalah acuan rutinitas umum. Ini bukan saran medis atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+    <p class="notice">Layar kunci ponsel dan browser di latar belakang dapat menunda pengingat halaman. Untuk pengingat yang lebih stabil, unduh berkas kalender.</p>
+
+    <section class="card" id="timer-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Atur interval</h2>
+      <div class="preset-row" role="group" aria-label="Menit preset">
+        <button type="button" data-minutes="30" aria-pressed="false">30</button>
+        <button type="button" data-minutes="45" aria-pressed="true">45</button>
+        <button type="button" data-minutes="50" aria-pressed="false">50</button>
+        <button type="button" data-minutes="60" aria-pressed="false">60</button>
+      </div>
+      <div class="field">
+        <label for="custom-minutes">Menit khusus (5–120)</label>
+        <p class="hint" id="custom-hint">Jika tidak memakai preset, masukkan bilangan bulat dari 5 sampai 120.</p>
+        <div class="input-row">
+          <input id="custom-minutes" name="custom-minutes" type="text" inputmode="numeric" autocomplete="off" aria-describedby="custom-hint custom-error">
+          <span class="unit-suffix">mnt</span>
+        </div>
+        <p class="error" id="custom-error" hidden></p>
+      </div>
+
+      <h2 id="timer-title">Hitungan mundur</h2>
+      <p class="countdown" id="countdown" aria-hidden="true">45:00</p>
+      <p class="status-line" id="timer-status" role="status"> </p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="start-btn">Mulai</button>
+        <button type="button" id="pause-btn" hidden>Jeda</button>
+        <button type="button" class="btn-primary" id="resume-btn" hidden>Lanjutkan</button>
+        <button type="button" id="reset-btn">Atur ulang</button>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="sound-btn" aria-pressed="false">Suara: mati</button>
+        <button type="button" id="notify-btn">Aktifkan notifikasi browser</button>
+      </div>
+      <p class="hint" id="notify-hint">Izin notifikasi hanya diminta setelah Anda menekan tombol. Jika ditolak, pengingat di layar tetap muncul.</p>
+      <p class="live-note" id="notify-status" role="status"></p>
+      <p class="notice">Pengingat ini adalah acuan rutinitas umum. Ini bukan saran medis atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+    </section>
+
+    <section class="card reminder" id="reminder" hidden tabindex="-1" aria-labelledby="reminder-title" aria-live="polite">
+      <h2 id="reminder-title">Waktunya istirahat</h2>
+      <p>Silakan berdiri dan bergerak sebentar.</p>
+      <p class="reminder-tip" id="reminder-tip"></p>
+      <p class="notice">Pengingat ini adalah acuan rutinitas umum. Ini bukan saran medis atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="next-btn">Mulai putaran berikutnya</button>
+        <button type="button" id="dismiss-btn">Mengerti</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Pengingat kalender</h2>
+      <p class="hint">Unduh pengingat istirahat berulang. Berkas tidak berisi nama, email, atau data pribadi lain.</p>
+      <div class="actions">
+        <button type="button" id="ics-btn">Unduh berkas kalender .ics</button>
+      </div>
+      <p class="live-note" id="ics-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Preferensi</h2>
+      <p class="hint">Interval dan pengaturan suara disimpan di browser perangkat ini. Data tidak diunggah.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">Hapus preferensi</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Cara memakai</h2>
+      <ol>
+        <li>Pilih 30, 45, 50, atau 60 menit, atau masukkan nilai khusus dari 5 sampai 120.</li>
+        <li>Tekan Mulai. Gunakan Jeda, Lanjutkan, dan Atur ulang sesuai kebutuhan.</li>
+        <li>Saat waktu habis, pengingat di layar muncul bersama tip singkat untuk meregang atau melihat jauh.</li>
+        <li>Suara mati secara bawaan. Nyalakan jika Anda ingin bunyi.</li>
+        <li>Jika perlu pengingat yang lebih stabil setelah mengunci ponsel, unduh berkas kalender lalu impor.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Pertanyaan umum</h2>
+        <details>
+          <summary>Mengapa hitungan mundur kadang terlihat berhenti?</summary>
+          <p>Sisa waktu dihitung dari waktu selesai dikurangi waktu sekarang. Halaman menghitung ulang saat Anda kembali. Layar kunci dan browser di latar belakang tetap dapat menunda pengingat.</p>
+        </details>
+        <details>
+          <summary>Apakah notifikasi muncul otomatis?</summary>
+          <p>Halaman tidak meminta izin saat dibuka. Izin hanya diminta setelah Anda menekan Aktifkan notifikasi browser. Jika browser tidak mendukung atau Anda menolak, pengingat di layar tetap muncul.</p>
+        </details>
+        <details>
+          <summary>Di mana preferensi disimpan?</summary>
+          <p>Interval dan suara disimpan di localStorage perangkat ini. Gunakan Hapus preferensi untuk menghapusnya. Berkas kalender Anda unduh sendiri; alat ini tidak mengunggahnya.</p>
+        </details>
+        <details>
+          <summary>Apakah ini saran medis?</summary>
+          <p>Bukan. Pengingat adalah acuan rutinitas umum, bukan saran medis atau saran profesional, dan tidak menggantikan penilaian oleh profesional.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Sumber terkait</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/id?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Pilihan kerja di rumah dan panduan ergonomi</a></li>
+        <li><a href="https://chienhomeoffice.com/id/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Lihat rekomendasi produk untuk duduk lama</a></li>
+        <li><a href="https://chienhomeoffice.com/id/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Lihat rekomendasi produk tidur dan istirahat</a></li>
+      </ul>
+      <p class="disclosure">Halaman yang ditautkan di sini berisi tautan afiliasi: kalau kamu beli lewat tautan itu, saya mungkin dapat komisi. Spesifikasi dan harga mengikuti halaman produk masing-masing.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privasi: preferensi interval dan suara tetap di browser Anda. Hitungan mundur dan berkas kalender dibuat di perangkat. Tidak ada data pribadi yang diunggah.</p>
+      <p>Penafian: Pengingat ini adalah acuan rutinitas umum. Ini bukan saran medis atau saran profesional, dan tidak menggantikan penilaian oleh profesional. Jika ada nyeri, cedera lama, atau kebutuhan khusus, cari bantuan profesional.</p>
+      <p class="cross-link"><a href="../../id/">Kalkulator tinggi meja dan kursi</a></p>
+      <p class="disclosure">Halaman yang ditautkan di sini berisi tautan afiliasi: kalau kamu beli lewat tautan itu, saya mungkin dapat komisi. Spesifikasi dan harga mengikuti halaman produk masing-masing.</p>
+      <p><a href="https://chienhomeoffice.com/id?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/timer.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

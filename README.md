@@ -1,10 +1,23 @@
+# 居家辦公免費工具
+
+本儲存庫提供兩個可在瀏覽器直接使用的靜態工具。計算與倒數都在裝置上進行，無建置步驟、無後端、無分析追蹤。
+
+## 工具
+
+1. **桌椅高度計算器** — 輸入穿鞋坐姿量到的膝窩高度與手肘離地高度，估算合適的椅面、桌面高度，以及桌子偏高時是否需要腳踏墊。  
+   立即使用：https://chienlung64-sudo.github.io/desk-chair-calculator/
+2. **久坐休息提醒** — 設定 30、45、50、60 或自訂 5 到 120 分鐘，時間到提醒起身、伸展或看遠方，並可下載不含個資的行事曆提醒。  
+   立即使用：https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/
+
+（GitHub Pages 需在儲存庫設定中啟用後，這些網址才會公開。）
+
+---
+
 # 桌椅高度計算器
 
 輸入穿鞋坐姿量到的膝窩高度與手肘離地高度，估算合適的椅面、桌面高度，以及桌子偏高時是否需要腳踏墊。
 
 **立即使用：** https://chienlung64-sudo.github.io/desk-chair-calculator/
-
-（GitHub Pages 需在儲存庫設定中啟用後，此網址才會公開。）
 
 ## 功能
 
@@ -32,13 +45,45 @@
 node tests/calculator.test.js
 ```
 
-本機預覽：在專案根目錄執行 `python3 -m http.server 8080`，再開啟 `http://localhost:8080/`。
+---
+
+# 久坐休息提醒
+
+設定間隔後開始倒數，時間到提醒起身、伸展或看遠方。
+
+**立即使用：** https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/
+
+## 功能
+
+- 預設 30、45、50、60 分鐘，可自訂 5 到 120 分鐘
+- 開始、暫停、繼續、重設
+- 時間到顯示畫面提醒，並給簡短伸展或看遠方提示
+- 聲音預設關閉，可手動開啟
+- 倒數以結束時間計算，切回頁面時重新校正
+- 通知只在按下按鈕後詢問權限；不支援時仍顯示畫面提醒
+- 可下載重複休息用的 `.ics` 行事曆檔，不含個人資料
+- 間隔與聲音偏好存在 localStorage，並提供清除按鈕
+- 六種語言靜態頁面
+
+手機鎖屏或瀏覽器在背景時，網頁提醒可能延遲。需要較穩定的提醒，請使用行事曆匯出。
+
+計時與行事曆說明見 [sit-break-reminder/docs/timing.md](sit-break-reminder/docs/timing.md)。
+
+本機測試：
+
+```bash
+node sit-break-reminder/tests/timer.test.js
+```
+
+本機預覽：在專案根目錄執行 `python3 -m http.server 8080`，再開啟 `http://localhost:8080/` 與 `http://localhost:8080/sit-break-reminder/`。
 
 ## 隱私與免責聲明
 
-輸入的尺寸只在瀏覽器內計算，不會上傳，也不會被本工具儲存。
+計算器輸入的尺寸只在瀏覽器內計算，不會上傳，也不會被本工具儲存。
 
-本工具的結果是簡化的參考值，不是醫療或人因工程專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。
+休息提醒的間隔與聲音偏好只存在這台裝置的瀏覽器。行事曆檔由使用者自行下載，內容只有重複提醒，不含個人資料。
+
+這些工具提供一般參考，不是醫療或專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。
 
 ## 相關資源
 
@@ -49,9 +94,11 @@ node tests/calculator.test.js
 - Tiếng Việt：https://chienhomeoffice.com/vi?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 - Tagalog：https://chienhomeoffice.com/tl?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 
+久坐休息提醒的對應連結把 `utm_campaign` 換成 `sit-break-reminder`。各語言的 `/sitting` 與 `/sleep` 頁是久坐與睡眠休息相關好物推薦。
+
 ## 揭露
 
-本專案維護者也經營 chienhomeoffice.com；該網站部分連結為分潤連結，透過連結購買，維護者可能獲得佣金。
+本頁連到的頁面含分潤連結，你透過那些連結購買，我可能獲得佣金。規格與價格以各商品頁面為準。
 
 ## 回報問題
 

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paalala sa pahinga mula sa pag-upo | Tumayo at tumingin sa malayo</title>
+  <meta name="description" content="Pumili ng 30, 45, 50, 60, o 5 hanggang 120 minuto. Kapag tapos na ang oras, paaalahanan kang tumayo, mag-stretch, o tumingin sa malayo. Maaari kang mag-download ng calendar reminder na walang personal na data.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lumaktaw sa pangunahing nilalaman</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Paalala sa pahinga mula sa pag-upo</h1>
+      <nav class="lang-nav" aria-label="Wika">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="./" hreflang="tl" aria-current="page">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Magtakda ng agwat, simulan ang countdown, at makatanggap ng paalala na tumayo, mag-stretch, o tumingin sa malayo.</p>
+
+    <p class="notice">Pangkalahatang gabay sa gawain lamang ang mga paalalang ito. Hindi ito medikal o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+    <p class="notice">Kapag naka-lock ang telepono o nasa background ang browser, maaaring maantala ang paalala ng page. Para sa mas matatag na paalala, i-download ang calendar file.</p>
+
+    <section class="card" id="timer-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Itakda ang agwat</h2>
+      <div class="preset-row" role="group" aria-label="Paunang minuto">
+        <button type="button" data-minutes="30" aria-pressed="false">30</button>
+        <button type="button" data-minutes="45" aria-pressed="true">45</button>
+        <button type="button" data-minutes="50" aria-pressed="false">50</button>
+        <button type="button" data-minutes="60" aria-pressed="false">60</button>
+      </div>
+      <div class="field">
+        <label for="custom-minutes">Custom na minuto (5–120)</label>
+        <p class="hint" id="custom-hint">Kung hindi gagamit ng preset, maglagay ng buong bilang mula 5 hanggang 120.</p>
+        <div class="input-row">
+          <input id="custom-minutes" name="custom-minutes" type="text" inputmode="numeric" autocomplete="off" aria-describedby="custom-hint custom-error">
+          <span class="unit-suffix">min</span>
+        </div>
+        <p class="error" id="custom-error" hidden></p>
+      </div>
+
+      <h2 id="timer-title">Countdown</h2>
+      <p class="countdown" id="countdown" aria-hidden="true">45:00</p>
+      <p class="status-line" id="timer-status" role="status"> </p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="start-btn">Simulan</button>
+        <button type="button" id="pause-btn" hidden>I-pause</button>
+        <button type="button" class="btn-primary" id="resume-btn" hidden>Ituloy</button>
+        <button type="button" id="reset-btn">I-reset</button>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="sound-btn" aria-pressed="false">Tunog: off</button>
+        <button type="button" id="notify-btn">I-on ang notification ng browser</button>
+      </div>
+      <p class="hint" id="notify-hint">Hihilingin lang ang pahintulot sa notification pagkatapos mong pindutin ang button. Kung tatanggihan, may paalala pa rin sa screen.</p>
+      <p class="live-note" id="notify-status" role="status"></p>
+      <p class="notice">Pangkalahatang gabay sa gawain lamang ang mga paalalang ito. Hindi ito medikal o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+    </section>
+
+    <section class="card reminder" id="reminder" hidden tabindex="-1" aria-labelledby="reminder-title" aria-live="polite">
+      <h2 id="reminder-title">Oras na para magpahinga</h2>
+      <p>Tumayo at gumalaw nang kaunti.</p>
+      <p class="reminder-tip" id="reminder-tip"></p>
+      <p class="notice">Pangkalahatang gabay sa gawain lamang ang mga paalalang ito. Hindi ito medikal o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="next-btn">Simulan ang susunod</button>
+        <button type="button" id="dismiss-btn">Sige</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Paalala sa calendar</h2>
+      <p class="hint">Mag-download ng paulit-ulit na paalala sa pahinga. Walang pangalan, email, o iba pang personal na data ang file.</p>
+      <div class="actions">
+        <button type="button" id="ics-btn">I-download ang .ics calendar file</button>
+      </div>
+      <p class="live-note" id="ics-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Mga preference</h2>
+      <p class="hint">Naka-save sa browser ng device na ito ang agwat at tunog. Hindi ito ina-upload.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">I-clear ang mga preference</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Paano gamitin</h2>
+      <ol>
+        <li>Pumili ng 30, 45, 50, o 60 minuto, o maglagay ng custom na halaga mula 5 hanggang 120.</li>
+        <li>Pindutin ang Simulan. Gamitin ang I-pause, Ituloy, at I-reset kung kailangan.</li>
+        <li>Kapag tapos na ang oras, lalabas ang paalala sa screen kasama ang maikling tip sa stretch o pagtingin sa malayo.</li>
+        <li>Naka-off ang tunog bilang default. I-on kung gusto mo ng beep.</li>
+        <li>Kung kailangan ng mas matatag na paalala pagkatapos i-lock ang telepono, i-download ang calendar file at i-import ito.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Bakit minsan parang tumitigil ang countdown?</summary>
+          <p>Ang natitirang oras ay end time minus kasalukuyang oras. Kinukuwenta ulit ng page kapag bumalik ka. Maaari pa ring maantala ang paalala kapag naka-lock o nasa background.</p>
+        </details>
+        <details>
+          <summary>Kusang lalabas ba ang notification?</summary>
+          <p>Hindi humihingi ang page kapag binuksan. Hihilingin lang ang pahintulot pagkatapos mong pindutin ang I-on ang notification ng browser. Kung hindi suportado o tinanggihan, may paalala pa rin sa screen.</p>
+        </details>
+        <details>
+          <summary>Saan naka-save ang mga preference?</summary>
+          <p>Naka-save sa localStorage ng device na ito ang agwat at tunog. Gamitin ang I-clear ang mga preference para burahin. Ikaw ang magda-download ng calendar file; hindi ito ina-upload ng tool.</p>
+        </details>
+        <details>
+          <summary>Medikal na payo ba ito?</summary>
+          <p>Hindi. Pangkalahatang gabay sa gawain lamang ang mga paalala. Hindi ito medikal o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Kaugnay na sanggunian</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/tl?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Mga gamit sa home office at gabay sa ergonomics</a></li>
+        <li><a href="https://chienhomeoffice.com/tl/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Tingnan ang mga produktong rekomendasyon sa matagal na pag-upo</a></li>
+        <li><a href="https://chienhomeoffice.com/tl/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Tingnan ang mga produktong rekomendasyon sa tulog at pahinga</a></li>
+      </ul>
+      <p class="disclosure">May affiliate link sa mga page na naka-link dito: kapag bumili ka gamit ang mga link na iyon, maaaring makatanggap ako ng komisyon. Ang specs at presyo ay ayon sa product page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Privacy: nananatili sa browser mo ang preference sa agwat at tunog. Ginagawa sa device ang countdown at calendar file. Walang personal na data na ina-upload.</p>
+      <p>Disclaimer: Pangkalahatang gabay sa gawain lamang ang mga paalalang ito. Hindi ito medikal o propesyonal na payo at hindi nito pinapalitan ang pagsusuri ng isang propesyonal. Kung may sakit, dating pinsala, o espesyal na pangangailangan, humingi ng propesyonal na tulong.</p>
+      <p class="cross-link"><a href="../../tl/">Calculator ng taas ng mesa at upuan</a></p>
+      <p class="disclosure">May affiliate link sa mga page na naka-link dito: kapag bumili ka gamit ang mga link na iyon, maaaring makatanggap ako ng komisyon. Ang specs at presyo ay ayon sa product page.</p>
+      <p><a href="https://chienhomeoffice.com/tl?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/timer.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
