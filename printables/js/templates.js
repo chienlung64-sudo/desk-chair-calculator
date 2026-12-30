@@ -86,7 +86,15 @@
       evening: "Evening",
       weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      printFooter:
+        "General printable material, not medical, educational or professional advice · Home & classroom use only · Do not resell",
     };
+  }
+
+  function sheetFooter(labels) {
+    var text =
+      (labels && labels.printFooter) || defaultLabels().printFooter;
+    return '<p class="sheet-footer">' + escapeHtml(text) + "</p>";
   }
 
   function checkbox() {
@@ -328,6 +336,7 @@
       prefs.paper +
       '">' +
       body +
+      sheetFooter(labels) +
       "</article>";
     return {
       ok: true,

@@ -288,6 +288,8 @@ button[type="submit"] {
 }
 
 .print-sheet {
+  display: flex;
+  flex-direction: column;
   background: #fff;
   color: #111;
   margin: 0 auto;
@@ -295,6 +297,15 @@ button[type="submit"] {
   box-shadow: var(--shadow);
   font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", "PingFang TC",
     "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+}
+
+.sheet-footer {
+  margin: 0.9rem 0 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid #444;
+  color: #444;
+  font-size: 0.72rem;
+  line-height: 1.4;
 }
 
 .paper-a4 {
@@ -437,6 +448,7 @@ button[type="submit"] {
 
 .coloring-art {
   margin-top: 0.4rem;
+  flex: 1 1 auto;
 }
 
 .coloring-art svg {
@@ -571,14 +583,18 @@ button[type="submit"] {
 
   .print-sheet {
     width: auto;
-    min-height: auto;
+    min-height: 250mm;
     box-shadow: none;
     padding: 0;
+  }
+
+  .sheet-footer {
+    margin-top: auto;
   }
 
   .paper-a4,
   .paper-letter {
     width: auto;
-    min-height: auto;
+    min-height: 250mm;
   }
 }

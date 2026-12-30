@@ -29,6 +29,8 @@
       evening: "晚上",
       weekdays: ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"],
       weekdaysShort: ["一", "二", "三", "四", "五", "六", "日"],
+      printFooter:
+        "一般列印素材，不是醫療、教育或專業建議 · 僅供家庭與課堂使用 · 請勿轉售",
     },
     en: {
       weekly: "Weekly planner",
@@ -51,6 +53,8 @@
       evening: "Evening",
       weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      printFooter:
+        "General printable material, not medical, educational or professional advice · Home & classroom use only · Do not resell",
     },
     ja: {
       weekly: "週間プランナー",
@@ -73,6 +77,8 @@
       evening: "夜",
       weekdays: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
       weekdaysShort: ["月", "火", "水", "木", "金", "土", "日"],
+      printFooter:
+        "一般的な印刷用素材です。医療上、教育上、または専門的な助言ではありません · 家庭と授業での使用に限ります · 転売禁止",
     },
     id: {
       weekly: "Perencana mingguan",
@@ -95,6 +101,8 @@
       evening: "Malam",
       weekdays: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"],
       weekdaysShort: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      printFooter:
+        "Bahan cetak umum, bukan saran medis, pendidikan, atau profesional · Hanya untuk rumah dan kelas · Jangan dijual kembali",
     },
     vi: {
       weekly: "Kế hoạch tuần",
@@ -117,6 +125,8 @@
       evening: "Tối",
       weekdays: ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"],
       weekdaysShort: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+      printFooter:
+        "Tài liệu in thông thường, không phải lời khuyên y tế, giáo dục hay chuyên môn · Chỉ dùng tại nhà và lớp học · Không bán lại",
     },
     tl: {
       weekly: "Lingguhang planner",
@@ -139,6 +149,8 @@
       evening: "Gabi",
       weekdays: ["Lunes", "Martes", "Miyerkules", "Huwebes", "Biyernes", "Sabado", "Linggo"],
       weekdaysShort: ["Lun", "Mar", "Miy", "Huw", "Biy", "Sab", "Lin"],
+      printFooter:
+        "Pangkalahatang printable, hindi medikal, pang-edukasyon, o propesyonal na payo · Para sa bahay at classroom lang · Huwag ibenta",
     },
   };
 

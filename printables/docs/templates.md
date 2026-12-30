@@ -4,6 +4,23 @@
 
 These printables are general planning and activity sheets. They are not medical, educational, or professional advice and do not replace a professional assessment.
 
+## 使用條款 / Usage terms
+
+產生的計畫表與著色頁僅供家庭與自己任教的課堂使用。不得轉售，也不得上傳或分享這些檔案。不得用於付費課程、補習班或安親班。程式碼採 MIT 授權。MIT 只涵蓋程式碼，不涵蓋列印成品的使用條款。
+
+Generated planners and coloring pages are for home and your own classroom use only. Do not resell, upload, or share the files. Not for paid courses, cram schools, or tutoring centers. The code is MIT-licensed. MIT covers the code, not the terms for printed output.
+
+- 繁體中文：僅供家庭與自己任教的課堂使用。不得轉售、上傳或分享檔案。不得用於付費課程、補習班或安親班。
+- English: Home and own-classroom use only. Do not resell, upload, or share the files. Not for paid courses, cram schools, or tutoring centers.
+- 日本語：家庭とご自身の授業での使用に限ります。ファイルの転売、アップロード、共有はできません。有料講座、学習塾、家庭教師などの指導機関では使用できません。
+- Bahasa Indonesia: Hanya untuk rumah dan kelas Anda sendiri. Jangan menjual kembali, mengunggah, atau membagikan berkas. Tidak untuk kursus berbayar, bimbingan belajar, atau pusat les.
+- Tiếng Việt: Chỉ dùng tại nhà và lớp học của chính bạn. Không bán lại, tải lên hoặc chia sẻ tệp. Không dùng cho khóa học trả phí, trung tâm luyện thi hoặc trung tâm gia sư.
+- Tagalog: Para sa bahay at sariling classroom lang. Huwag ibenta muli, i-upload, o ibahagi ang mga file. Hindi para sa bayad na kurso, cram school, o tutoring center.
+
+每張列印頁頁尾都有一行簡短聲明，語言跟隨所選的標籤語言。
+
+Each printed page ends with a short footer in the chosen label language.
+
 ## 紙張 / Paper
 
 - A4：210 × 297 mm

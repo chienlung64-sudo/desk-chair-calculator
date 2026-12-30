@@ -94,8 +94,15 @@ node sit-break-reminder/tests/timer.test.js
 - 不含第三方圖片、字型或剪貼圖；使用系統字型
 - 偏好設定可存在 localStorage，並提供清除按鈕
 - 六種語言靜態頁面
+- 每張列印頁頁尾有簡短聲明，語言跟隨所選標籤語言
 
 範本與圖樣說明見 [printables/docs/templates.md](printables/docs/templates.md)。
+
+## 使用條款
+
+產生的計畫表與著色頁僅供家庭與自己任教的課堂使用。不得轉售，也不得上傳或分享這些檔案。不得用於付費課程、補習班或安親班。
+
+程式碼採 MIT 授權。MIT 只涵蓋程式碼，不涵蓋列印成品的使用條款。
 
 本機測試：
 
@@ -136,4 +143,6 @@ node printables/tests/printables.test.js
 
 ## 授權
 
-[MIT](LICENSE) © 2026 Chien Home Office
+程式碼：[MIT](LICENSE) © 2026 Chien Home Office
+
+MIT 只涵蓋程式碼。計畫表與著色頁產生器產出的列印檔，使用條款見上方「使用條款」，不因 MIT 而改變。

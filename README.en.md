@@ -94,8 +94,15 @@ Choose a template and paper size, preview the sheet, then print or save as PDF. 
 - No third-party images, fonts, or clip art; system fonts only
 - Preferences can stay in localStorage, with a clear button
 - Static pages in six languages
+- Each printed page ends with a short footer in the chosen label language
 
 See [printables/docs/templates.md](printables/docs/templates.md) for template and pattern notes.
+
+## Usage terms
+
+Generated planners and coloring pages are for home and your own classroom use only. Do not resell, upload, or share the files. Not for paid courses, cram schools, or tutoring centers.
+
+The code is MIT-licensed. MIT covers the code, not the terms for printed output.
 
 Local tests:
 
@@ -136,4 +143,6 @@ Please use this repository’s Issues. Do not post personal data, contact detail
 
 ## License
 
-[MIT](LICENSE) © 2026 Chien Home Office
+Code: [MIT](LICENSE) © 2026 Chien Home Office
+
+MIT covers the code only. Printed files from the planner and coloring-page generator stay under the usage terms above.

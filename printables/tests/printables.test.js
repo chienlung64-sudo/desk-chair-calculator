@@ -33,6 +33,8 @@ var LABELS = {
   evening: "Evening",
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  printFooter:
+    "General printable material, not medical, educational or professional advice · Home & classroom use only · Do not resell",
 };
 
 test("template, paper, and pattern lists stay fixed", function () {
@@ -203,6 +205,31 @@ test("stored preferences keep generator choices and ignore unknown fields", func
     serialized,
     '{"template":"daily","paper":"a4","labelLang":"en","title":"Today","pattern":"geometric","seed":4}'
   );
+});
+
+test("every printed sheet includes a localized footer line", function () {
+  templates.TEMPLATES.forEach(function (template) {
+    var sheet = templates.buildSheet({
+      template: template,
+      paper: "a4",
+      labels: LABELS,
+    });
+    assert.match(sheet.html, /class="sheet-footer"/);
+    assert.match(
+      sheet.html,
+      /General printable material, not medical, educational or professional advice · Home &amp; classroom use only · Do not resell/
+    );
+  });
+
+  var zh = templates.buildSheet({
+    template: "weekly",
+    paper: "letter",
+    labels: {
+      printFooter:
+        "一般列印素材，不是醫療、教育或專業建議 · 僅供家庭與課堂使用 · 請勿轉售",
+    },
+  });
+  assert.match(zh.html, /請勿轉售/);
 });
 
 test("unknown template or paper values fall back to defaults", function () {
