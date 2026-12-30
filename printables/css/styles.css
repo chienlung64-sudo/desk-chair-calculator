@@ -597,4 +597,51 @@ button[type="submit"] {
     width: auto;
     min-height: 250mm;
   }
+
+  /* Coloring sheets must keep the pattern and footer on one printed page. */
+  .print-sheet[data-template="coloring"] {
+    min-height: 0;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .paper-a4[data-template="coloring"] {
+    height: calc(297mm - 20mm);
+    max-height: calc(297mm - 20mm);
+  }
+
+  .paper-letter[data-template="coloring"] {
+    height: calc(11in - 20mm);
+    max-height: calc(11in - 20mm);
+  }
+
+  .print-sheet[data-template="coloring"] .sheet-title,
+  .print-sheet[data-template="coloring"] .sheet-footer {
+    flex: 0 0 auto;
+  }
+
+  .print-sheet[data-template="coloring"] .coloring-art {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .paper-a4[data-template="coloring"] .coloring-art,
+  .paper-a4[data-template="coloring"] .coloring-art svg {
+    max-height: calc(297mm - 20mm - 32mm);
+  }
+
+  .paper-letter[data-template="coloring"] .coloring-art,
+  .paper-letter[data-template="coloring"] .coloring-art svg {
+    max-height: calc(11in - 20mm - 32mm);
+  }
+
+  .print-sheet[data-template="coloring"] .coloring-art svg {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+  }
 }
