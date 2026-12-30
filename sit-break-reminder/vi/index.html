@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhắc nghỉ khi ngồi lâu | Đứng dậy và nhìn xa theo đồng hồ</title>
+  <meta name="description" content="Chọn 30, 45, 50, 60 phút hoặc 5 đến 120 phút tùy chỉnh. Khi hết giờ, trang nhắc bạn đứng dậy, giãn cơ hoặc nhìn xa. Có thể tải lời nhắc lịch không chứa dữ liệu cá nhân.">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">Nhắc nghỉ khi ngồi lâu</h1>
+      <nav class="lang-nav" aria-label="Ngôn ngữ">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="../ja/" hreflang="ja">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="./" hreflang="vi" aria-current="page">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Đặt khoảng thời gian, bắt đầu đếm ngược và nhận lời nhắc đứng dậy, giãn cơ hoặc nhìn xa.</p>
+
+    <p class="notice">Lời nhắc này là tham khảo sinh hoạt chung, không phải lời khuyên y tế hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+    <p class="notice">Khi khóa điện thoại hoặc trình duyệt chạy nền, lời nhắc trên trang có thể bị trễ. Nếu cần lời nhắc ổn định hơn, hãy tải tệp lịch.</p>
+
+    <section class="card" id="timer-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">Đặt khoảng thời gian</h2>
+      <div class="preset-row" role="group" aria-label="Số phút có sẵn">
+        <button type="button" data-minutes="30" aria-pressed="false">30</button>
+        <button type="button" data-minutes="45" aria-pressed="true">45</button>
+        <button type="button" data-minutes="50" aria-pressed="false">50</button>
+        <button type="button" data-minutes="60" aria-pressed="false">60</button>
+      </div>
+      <div class="field">
+        <label for="custom-minutes">Số phút tùy chỉnh (5–120)</label>
+        <p class="hint" id="custom-hint">Nếu không dùng mức có sẵn, hãy nhập số nguyên từ 5 đến 120.</p>
+        <div class="input-row">
+          <input id="custom-minutes" name="custom-minutes" type="text" inputmode="numeric" autocomplete="off" aria-describedby="custom-hint custom-error">
+          <span class="unit-suffix">phút</span>
+        </div>
+        <p class="error" id="custom-error" hidden></p>
+      </div>
+
+      <h2 id="timer-title">Đếm ngược</h2>
+      <p class="countdown" id="countdown" aria-hidden="true">45:00</p>
+      <p class="status-line" id="timer-status" role="status"> </p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="start-btn">Bắt đầu</button>
+        <button type="button" id="pause-btn" hidden>Tạm dừng</button>
+        <button type="button" class="btn-primary" id="resume-btn" hidden>Tiếp tục</button>
+        <button type="button" id="reset-btn">Đặt lại</button>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="sound-btn" aria-pressed="false">Âm thanh: tắt</button>
+        <button type="button" id="notify-btn">Bật thông báo trình duyệt</button>
+      </div>
+      <p class="hint" id="notify-hint">Quyền thông báo chỉ được hỏi sau khi bạn nhấn nút. Nếu từ chối, lời nhắc trên màn hình vẫn hiện.</p>
+      <p class="live-note" id="notify-status" role="status"></p>
+    </section>
+
+    <section class="card reminder" id="reminder" hidden tabindex="-1" aria-labelledby="reminder-title" aria-live="polite">
+      <h2 id="reminder-title">Đến giờ nghỉ</h2>
+      <p>Hãy đứng dậy và vận động một chút.</p>
+      <p class="reminder-tip" id="reminder-tip"></p>
+      <p class="notice">Lời nhắc này là tham khảo sinh hoạt chung, không phải lời khuyên y tế hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="next-btn">Bắt đầu vòng tiếp theo</button>
+        <button type="button" id="dismiss-btn">Đã hiểu</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Lời nhắc lịch</h2>
+      <p class="hint">Tải lời nhắc nghỉ lặp lại. Tệp không chứa tên, email hay dữ liệu cá nhân khác.</p>
+      <div class="actions">
+        <button type="button" id="ics-btn">Tải tệp lịch .ics</button>
+      </div>
+      <p class="live-note" id="ics-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Tùy chọn</h2>
+      <p class="hint">Khoảng thời gian và âm thanh được lưu trên trình duyệt của thiết bị này, không được tải lên.</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">Xóa tùy chọn</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Cách dùng</h2>
+      <ol>
+        <li>Chọn 30, 45, 50 hoặc 60 phút, hoặc nhập giá trị tùy chỉnh từ 5 đến 120.</li>
+        <li>Nhấn Bắt đầu. Dùng Tạm dừng, Tiếp tục và Đặt lại khi cần.</li>
+        <li>Khi hết giờ, lời nhắc trên màn hình hiện kèm gợi ý ngắn để giãn cơ hoặc nhìn xa.</li>
+        <li>Âm thanh mặc định tắt. Bật nếu bạn muốn nghe tiếng báo.</li>
+        <li>Nếu cần lời nhắc ổn định hơn sau khi khóa máy, hãy tải tệp lịch rồi nhập vào lịch.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Vì sao đồng hồ đếm ngược đôi khi như bị đứng?</summary>
+          <p>Thời gian còn lại bằng mốc kết thúc trừ thời điểm hiện tại. Trang tính lại khi bạn quay lại. Khóa máy và trình duyệt chạy nền vẫn có thể làm lời nhắc bị trễ.</p>
+        </details>
+        <details>
+          <summary>Thông báo có tự hiện không?</summary>
+          <p>Trang không hỏi khi vừa mở. Quyền chỉ được hỏi sau khi bạn nhấn Bật thông báo trình duyệt. Nếu trình duyệt không hỗ trợ hoặc bạn từ chối, lời nhắc trên màn hình vẫn hiện.</p>
+        </details>
+        <details>
+          <summary>Tùy chọn được lưu ở đâu?</summary>
+          <p>Khoảng thời gian và âm thanh được lưu trong localStorage của thiết bị này. Dùng Xóa tùy chọn để xóa. Bạn tự tải tệp lịch; công cụ này không tải tệp lên.</p>
+        </details>
+        <details>
+          <summary>Đây có phải lời khuyên y tế không?</summary>
+          <p>Không. Lời nhắc chỉ là tham khảo sinh hoạt chung, không phải lời khuyên y tế hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia.</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">Tài nguyên liên quan</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Gợi ý làm việc tại nhà và công thái học</a></li>
+        <li><a href="https://chienhomeoffice.com/vi/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Ghi chú về ngồi và tư thế</a></li>
+        <li><a href="https://chienhomeoffice.com/vi/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">Ghi chú về giấc ngủ và nghỉ ngơi</a></li>
+      </ul>
+      <p class="disclosure">Công cụ này liên kết về chienhomeoffice.com. Một số liên kết trên trang đó là liên kết tiếp thị liên kết. Nếu bạn mua qua các liên kết ấy, người duy trì có thể nhận hoa hồng. Trang này không chứa liên kết tiếp thị trực tiếp.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Quyền riêng tư: tùy chọn khoảng thời gian và âm thanh chỉ nằm trên trình duyệt. Đồng hồ đếm ngược và tệp lịch được tạo trên thiết bị. Không có dữ liệu cá nhân được tải lên.</p>
+      <p>Tuyên bố miễn trừ: Lời nhắc này là tham khảo sinh hoạt chung, không phải lời khuyên y tế hay lời khuyên chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
+      <p class="cross-link"><a href="../../vi/">Máy tính chiều cao bàn và ghế</a></p>
+      <p><a href="https://github.com/chienlung64-sudo/desk-chair-calculator">Mã nguồn</a> · <a href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/timer.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

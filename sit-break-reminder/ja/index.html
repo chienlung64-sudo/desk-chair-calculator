@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>座りすぎ休憩リマインダー｜立ち上がりと遠くを見る合図</title>
+  <meta name="description" content="30、45、50、60 分、または 5〜120 分の任意間隔を選びます。時間になると立ち上がり、ストレッチ、遠くを見るよう知らせます。個人情報を含まないカレンダー用ファイルも保存できます。">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="brand">座りすぎ休憩リマインダー</h1>
+      <nav class="lang-nav" aria-label="言語">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="./" hreflang="ja" aria-current="page">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">間隔を決めてカウントダウンを始め、時間になったら立ち上がり、ストレッチ、遠くを見るよう知らせます。</p>
+
+    <p class="notice">このリマインダーは一般的な生活リズムの目安です。医療上または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+    <p class="notice">スマートフォンのロック中やブラウザが背面にあるときは、ページの通知が遅れることがあります。より安定した通知が必要な場合は、カレンダーファイルを保存してください。</p>
+
+    <section class="card" id="timer-app" aria-labelledby="settings-title">
+      <h2 id="settings-title">間隔を設定</h2>
+      <div class="preset-row" role="group" aria-label="プリセット（分）">
+        <button type="button" data-minutes="30" aria-pressed="false">30</button>
+        <button type="button" data-minutes="45" aria-pressed="true">45</button>
+        <button type="button" data-minutes="50" aria-pressed="false">50</button>
+        <button type="button" data-minutes="60" aria-pressed="false">60</button>
+      </div>
+      <div class="field">
+        <label for="custom-minutes">任意の分数（5〜120）</label>
+        <p class="hint" id="custom-hint">プリセットを使わない場合は、5 から 120 の整数を入力してください。</p>
+        <div class="input-row">
+          <input id="custom-minutes" name="custom-minutes" type="text" inputmode="numeric" autocomplete="off" aria-describedby="custom-hint custom-error">
+          <span class="unit-suffix">分</span>
+        </div>
+        <p class="error" id="custom-error" hidden></p>
+      </div>
+
+      <h2 id="timer-title">カウントダウン</h2>
+      <p class="countdown" id="countdown" aria-hidden="true">45:00</p>
+      <p class="status-line" id="timer-status" role="status"> </p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="start-btn">開始</button>
+        <button type="button" id="pause-btn" hidden>一時停止</button>
+        <button type="button" class="btn-primary" id="resume-btn" hidden>再開</button>
+        <button type="button" id="reset-btn">リセット</button>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="sound-btn" aria-pressed="false">音：オフ</button>
+        <button type="button" id="notify-btn">ブラウザ通知をオンにする</button>
+      </div>
+      <p class="hint" id="notify-hint">通知の許可は、ボタンを押したあとでのみ尋ねます。許可しなくても画面上のリマインダーは表示されます。</p>
+      <p class="live-note" id="notify-status" role="status"></p>
+    </section>
+
+    <section class="card reminder" id="reminder" hidden tabindex="-1" aria-labelledby="reminder-title" aria-live="polite">
+      <h2 id="reminder-title">休憩の時間です</h2>
+      <p>立ち上がって、少し体を動かしてください。</p>
+      <p class="reminder-tip" id="reminder-tip"></p>
+      <p class="notice">このリマインダーは一般的な生活リズムの目安です。医療上または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="next-btn">次の回を開始</button>
+        <button type="button" id="dismiss-btn">了解</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">カレンダー通知</h2>
+      <p class="hint">繰り返しの休憩リマインダーを保存します。氏名、メールアドレスなどの個人情報は含みません。</p>
+      <div class="actions">
+        <button type="button" id="ics-btn">.ics カレンダーファイルを保存</button>
+      </div>
+      <p class="live-note" id="ics-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">設定</h2>
+      <p class="hint">間隔と音の設定は、この端末のブラウザにだけ保存され、アップロードされません。</p>
+      <div class="actions">
+        <button type="button" id="clear-prefs-btn">設定を消去</button>
+      </div>
+      <p class="live-note" id="prefs-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">使い方</h2>
+      <ol>
+        <li>30、45、50、60 分を選ぶか、5 から 120 の任意の分数を入力します。</li>
+        <li>「開始」を押します。必要に応じて一時停止、再開、リセットができます。</li>
+        <li>時間になると画面にリマインダーが出て、短いストレッチか遠くを見るヒントが表示されます。</li>
+        <li>音は初期状態でオフです。必要なときだけオンにしてください。</li>
+        <li>ロック後も比較的安定した通知が必要な場合は、カレンダーファイルを保存して取り込んでください。</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+        <details>
+          <summary>カウントダウンが止まって見えるのはなぜですか？</summary>
+          <p>残り時間は終了時刻から現在時刻を引いて計算します。ページに戻ると再計算します。ロック中や背面では、ページの通知が遅れることがあります。</p>
+        </details>
+        <details>
+          <summary>自動で通知が出ますか？</summary>
+          <p>ページを開いただけでは尋ねません。「ブラウザ通知をオンにする」を押したあとでのみ許可を求めます。非対応や拒否の場合でも、画面上のリマインダーは表示されます。</p>
+        </details>
+        <details>
+          <summary>設定はどこに保存されますか？</summary>
+          <p>間隔と音の設定は、この端末の localStorage に保存されます。「設定を消去」で削除できます。カレンダーファイルはご自身で保存し、このツールはアップロードしません。</p>
+        </details>
+        <details>
+          <summary>これは医療上の助言ですか？</summary>
+          <p>いいえ。一般的な生活リズムの目安であり、医療上または専門的な助言ではなく、専門家による評価に代わるものでもありません。</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">関連リンク</h2>
+      <ul class="resource-list">
+        <li><a href="https://chienhomeoffice.com/ja?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">在宅ワーク用品とエルゴノミクスの案内</a></li>
+        <li><a href="https://chienhomeoffice.com/ja/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">座り方と姿勢の案内</a></li>
+        <li><a href="https://chienhomeoffice.com/ja/sleep?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">睡眠と休息の案内</a></li>
+      </ul>
+      <p class="disclosure">このページのリンク先にはアフィリエイトリンクが含まれます。そこからご購入いただくと、紹介料を受け取ることがあります。仕様と価格は各商品ページの記載に準じます。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>プライバシー：間隔と音の設定はブラウザ内にだけ残ります。カウントダウンとカレンダーファイルは端末上で作られ、個人情報はアップロードされません。</p>
+      <p>免責事項：このリマインダーは一般的な生活リズムの目安です。医療上または専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+      <p class="cross-link"><a href="../../ja/">デスクと椅子の高さ計算機</a></p>
+      <p><a href="https://github.com/chienlung64-sudo/desk-chair-calculator">ソースコード</a> · <a href="https://chienhomeoffice.com/ja?utm_source=github-pages&utm_medium=referral&utm_campaign=sit-break-reminder">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/timer.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
