@@ -94,11 +94,11 @@ These tools give general reference prompts. They are not medical or professional
 - Vietnamese: https://chienhomeoffice.com/vi?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 - Tagalog: https://chienhomeoffice.com/tl?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 
-For the sit-break reminder, change `utm_campaign` to `sit-break-reminder`. Sitting and sleep notes are on each language’s `/sitting` and `/sleep` pages.
+For the sit-break reminder, change `utm_campaign` to `sit-break-reminder`. Each language’s `/sitting` and `/sleep` pages are sitting and sleep product picks.
 
 ## Disclosure
 
-The maintainer of this project also runs chienhomeoffice.com. Some links on that site are affiliate links. If you buy through those links, the maintainer may earn a commission.
+The pages linked here contain affiliate links. If you buy through them, I may earn a commission. Specs and prices are as shown on each product page.
 
 ## Report issues
 

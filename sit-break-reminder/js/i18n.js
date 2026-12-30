@@ -32,10 +32,10 @@
       icsReady: "已準備行事曆檔。內容只有重複休息提醒，不含個人資料。",
       tips: [
         "站起來，雙腳與肩同寬，慢慢把雙手向上伸展，再放下。",
-        "看向窗外或房間遠端至少 20 秒，讓眼睛離開螢幕。",
+        "看向遠處，讓眼睛離開螢幕。",
         "輕輕轉動肩膀向後繞圈數次，再換方向。",
         "走到飲水處或窗邊，來回走一小段再坐下。",
-        "坐姿下把視線移到 6 公尺以外的物體，眨眼幾次。",
+        "把視線移到遠處的物體，眨眼幾次。",
       ],
     },
     en: {
@@ -65,10 +65,10 @@
       icsReady: "Calendar file ready. It only contains a repeating break reminder and no personal data.",
       tips: [
         "Stand up, feet about shoulder-width apart, slowly raise both arms overhead, then lower them.",
-        "Look out a window or at the far side of the room for at least 20 seconds.",
+        "Look at something far away for a short while, and rest your eyes from the screen.",
         "Gently roll your shoulders backward a few times, then reverse.",
         "Walk to get water or to a window, then sit down again.",
-        "Shift your gaze to something about 6 metres / 20 feet away and blink a few times.",
+        "Shift your gaze to something far away and blink a few times.",
       ],
     },
     ja: {
@@ -98,10 +98,10 @@
       icsReady: "カレンダーファイルを用意しました。繰り返しの休憩リマインダーのみで、個人情報は含みません。",
       tips: [
         "立ち上がり、足を肩幅に開いて、両腕をゆっくり上げてから下ろします。",
-        "窓の外や部屋の奥を 20 秒以上見て、画面から目を離します。",
+        "遠くをしばらく見て、画面から目を離します。",
         "肩を後ろにゆっくり数回まわし、反対方向にもまわします。",
         "水を取りに行くか窓辺まで歩き、少し歩いてから座り直します。",
-        "6 メートルほど先のものを見て、数回まばたきします。",
+        "遠くのものを見て、数回まばたきします。",
       ],
     },
     id: {
@@ -131,10 +131,10 @@
       icsReady: "Berkas kalender siap. Isinya hanya pengingat istirahat berulang, tanpa data pribadi.",
       tips: [
         "Berdiri, kaki selebar bahu, angkat kedua tangan perlahan ke atas, lalu turunkan.",
-        "Lihat ke luar jendela atau ujung ruangan selama minimal 20 detik.",
+        "Lihat ke tempat yang jauh sebentar, dan istirahatkan mata dari layar.",
         "Putar bahu ke belakang beberapa kali dengan lembut, lalu ke arah sebaliknya.",
         "Berjalan mengambil air atau ke jendela, lalu duduk kembali.",
-        "Alihkan pandangan ke benda sekitar 6 meter jauhnya dan berkedip beberapa kali.",
+        "Alihkan pandangan ke benda yang jauh dan berkedip beberapa kali.",
       ],
     },
     vi: {
@@ -164,10 +164,10 @@
       icsReady: "Tệp lịch đã sẵn sàng. Chỉ gồm lời nhắc nghỉ lặp lại, không có dữ liệu cá nhân.",
       tips: [
         "Đứng dậy, hai chân rộng bằng vai, từ từ đưa hai tay lên cao rồi hạ xuống.",
-        "Nhìn ra cửa sổ hoặc phía xa của phòng ít nhất 20 giây.",
+        "Nhìn ra xa một lúc để mắt rời khỏi màn hình.",
         "Xoay vai ra sau vài lần nhẹ nhàng, rồi đổi chiều.",
         "Đi lấy nước hoặc ra cửa sổ, đi lại một đoạn rồi ngồi xuống.",
-        "Nhìn một vật cách khoảng 6 mét và chớp mắt vài lần.",
+        "Nhìn một vật ở xa và chớp mắt vài lần.",
       ],
     },
     tl: {
@@ -197,10 +197,10 @@
       icsReady: "Handa na ang calendar file. Paulit-ulit na paalala lang ito, walang personal na data.",
       tips: [
         "Tumayo, magkahiwalay ang paa nang kasinglapad ng balikat, dahan-dahang itaas ang dalawang braso, saka ibaba.",
-        "Tumingin sa labas ng bintana o sa dulo ng kuwarto nang hindi bababa sa 20 segundo.",
+        "Tumingin sandali sa malayo para mapahinga ang mata mula sa screen.",
         "Dahan-dahang ikutin ang balikat paatras nang ilang beses, saka sa kabilang direksyon.",
         "Maglakad para kumuha ng tubig o pumunta sa bintana, saka umupo ulit.",
-        "Ilipat ang tingin sa bagay na mga 6 metro ang layo at kumurap nang ilang beses.",
+        "Ilipat ang tingin sa malayong bagay at kumurap nang ilang beses.",
       ],
     },
   };

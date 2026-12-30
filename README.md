@@ -94,11 +94,11 @@ node sit-break-reminder/tests/timer.test.js
 - Tiếng Việt：https://chienhomeoffice.com/vi?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 - Tagalog：https://chienhomeoffice.com/tl?utm_source=github&utm_medium=referral&utm_campaign=desk-chair-calculator
 
-久坐休息提醒的對應連結把 `utm_campaign` 換成 `sit-break-reminder`。坐姿與睡眠說明見各語言的 `/sitting` 與 `/sleep` 頁。
+久坐休息提醒的對應連結把 `utm_campaign` 換成 `sit-break-reminder`。各語言的 `/sitting` 與 `/sleep` 頁是久坐與睡眠休息相關好物推薦。
 
 ## 揭露
 
-本專案維護者也經營 chienhomeoffice.com；該網站部分連結為分潤連結，透過連結購買，維護者可能獲得佣金。
+本頁連到的頁面含分潤連結，你透過那些連結購買，我可能獲得佣金。規格與價格以各商品頁面為準。
 
 ## 回報問題
 
