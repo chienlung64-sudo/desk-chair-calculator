@@ -1,11 +1,13 @@
 # 居家辦公免費工具
 
-本儲存庫提供三個可在瀏覽器直接使用的靜態工具。計算、倒數與列印頁都在裝置上進行，無建置步驟、無後端、無分析追蹤。
+本儲存庫提供三個可在瀏覽器直接使用的靜態工具。計算、倒數與列印頁都在裝置上進行，無建置步驟、無後端、無分析追蹤。首頁是工具入口。
 
 ## 工具
 
+首頁：https://chienlung64-sudo.github.io/desk-chair-calculator/
+
 1. **桌椅高度計算器** — 輸入穿鞋坐姿量到的膝窩高度與手肘離地高度，估算合適的椅面、桌面高度，以及桌子偏高時是否需要腳踏墊。  
-   立即使用：https://chienlung64-sudo.github.io/desk-chair-calculator/
+   立即使用：https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/
 2. **久坐休息提醒** — 設定 30、45、50、60 或自訂 5 到 120 分鐘，時間到提醒起身、伸展或看遠方，並可下載不含個資的行事曆提醒。  
    立即使用：https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/
 3. **計畫表與著色頁產生器** — 選擇週計畫、每日待辦、30 日習慣表、喝水／起身／休息紀錄或原創著色頁，預覽後列印 A4 或 Letter，或儲存成 PDF。  
@@ -19,7 +21,7 @@
 
 輸入穿鞋坐姿量到的膝窩高度與手肘離地高度，估算合適的椅面、桌面高度，以及桌子偏高時是否需要腳踏墊。
 
-**立即使用：** https://chienlung64-sudo.github.io/desk-chair-calculator/
+**立即使用：** https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/
 
 ## 功能
 
@@ -110,7 +112,7 @@ node sit-break-reminder/tests/timer.test.js
 node printables/tests/printables.test.js
 ```
 
-本機預覽：在專案根目錄執行 `python3 -m http.server 8080`，再開啟 `http://localhost:8080/`、`http://localhost:8080/sit-break-reminder/` 與 `http://localhost:8080/printables/`。
+本機預覽：在專案根目錄執行 `python3 -m http.server 8080`，再開啟 `http://localhost:8080/`、`http://localhost:8080/calculator/`、`http://localhost:8080/sit-break-reminder/` 與 `http://localhost:8080/printables/`。
 
 ## 隱私與免責聲明
 
