@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桌椅高度計算器｜人體工學椅面與桌面參考</title>
+  <meta name="description" content="輸入穿鞋坐姿的膝窩高度與手肘離地高度，估算椅面、桌面高度與是否需要腳踏墊。計算只在瀏覽器進行。">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="title-bar">
+      <a class="back-home" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30 32 16l18 14v20H38V38H26v12H14V30z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>回首頁</span></a>
+      <h1 class="brand">桌椅高度計算器</h1>
+    </div>
+    <nav class="lang-nav wrap" aria-label="語言">
+      <a href="./" hreflang="zh-TW" aria-current="page">繁中</a>
+      <a href="en/" hreflang="en">EN</a>
+      <a href="ja/" hreflang="ja">日本語</a>
+      <a href="id/" hreflang="id">ID</a>
+      <a href="vi/" hreflang="vi">VI</a>
+      <a href="tl/" hreflang="tl">TL</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">輸入穿鞋坐姿量到的尺寸，估算合適的椅面與桌面高度。</p>
+
+    <p class="notice">本工具的結果是簡化的參考值，不是醫療或人因工程專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">輸入尺寸</h2>
+      <form id="calc-form" novalidate>
+        <div class="unit-toggle" role="group" aria-label="單位">
+          <button type="button" data-unit="cm" aria-pressed="true">公分</button>
+          <button type="button" data-unit="in" aria-pressed="false">英吋</button>
+        </div>
+
+        <div class="field">
+          <label for="popliteal">膝窩高度</label>
+          <p class="hint" id="popliteal-hint">坐直、穿鞋，從膝蓋後方彎曲處垂直量到地面。</p>
+          <div class="input-row">
+            <input id="popliteal" name="popliteal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="popliteal-hint popliteal-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="popliteal-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="elbow">手肘離地高度</label>
+          <p class="hint" id="elbow-hint">坐直、肩膀放鬆，手肘自然彎曲約 90 度，從手肘底部量到地面。</p>
+          <div class="input-row">
+            <input id="elbow" name="elbow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="elbow-hint elbow-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="elbow-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="desk">目前桌面高度（可選）</label>
+          <p class="hint" id="desk-hint">從地面量到桌面。不填也可以先得到建議高度。</p>
+          <div class="input-row">
+            <input id="desk" name="desk" type="text" inputmode="decimal" autocomplete="off" aria-describedby="desk-hint desk-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="desk-error" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit">計算</button>
+          <button type="button" id="reset-btn">重設</button>
+        </div>
+        <p class="notice">本工具的結果是簡化的參考值，不是醫療或人因工程專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden tabindex="-1" aria-labelledby="results-title" aria-live="polite">
+      <h2 id="results-title">計算結果</h2>
+      <div id="results-body"></div>
+      <p class="notice">本工具的結果是簡化的參考值，不是醫療或人因工程專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+    </section>
+
+    <section class="card" aria-labelledby="diagram-heading">
+      <h2 id="diagram-heading">坐姿與量測示意</h2>
+      <figure class="diagram">
+        <svg class="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">坐姿與量測示意</title>
+        <desc id="diagram-desc">左：膝窩到地面。右：手肘到地面。椅面約等於膝窩高度，桌面約等於手肘離地高度。</desc>
+        <rect x="0" y="0" width="360" height="250" fill="#f4f1ea"/>
+        <line x1="16" y1="228" x2="344" y2="228" stroke="#1c1917" stroke-width="3"/>
+        <rect x="78" y="156" width="86" height="12" rx="3" fill="#0f5c4c"/>
+        <rect x="86" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="146" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="78" y="96" width="12" height="72" rx="3" fill="#0f5c4c"/>
+        <circle cx="112" cy="52" r="16" fill="#1c1917"/>
+        <path d="M112 68 v88" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 156 h56" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M168 156 v72" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M160 228 h24" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 92 h42" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M154 92 v28" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <rect x="198" y="114" width="126" height="10" rx="2" fill="#44403c"/>
+        <rect x="206" y="124" width="10" height="104" fill="#44403c"/>
+        <rect x="306" y="124" width="10" height="104" fill="#44403c"/>
+        <line x1="48" y1="156" x2="48" y2="228" stroke="#9f1239" stroke-width="2"/>
+        <polygon points="48,156 44,164 52,164" fill="#9f1239"/>
+        <polygon points="48,228 44,220 52,220" fill="#9f1239"/>
+        <text x="18" y="196" font-size="13" fill="#9f1239">P</text>
+        <line x1="248" y1="120" x2="248" y2="228" stroke="#0f5c4c" stroke-width="2"/>
+        <polygon points="248,120 244,128 252,128" fill="#0f5c4c"/>
+        <polygon points="248,228 244,220 252,220" fill="#0f5c4c"/>
+        <text x="256" y="180" font-size="13" fill="#0f5c4c">E</text>
+      </svg>
+        <figcaption>左：膝窩到地面。右：手肘到地面。椅面約等於膝窩高度，桌面約等於手肘離地高度。</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">使用方法</h2>
+      <ol>
+        <li>穿平常工作的鞋子，坐在平坦的椅子上，背部自然挺直。</li>
+        <li>量膝窩高度：從膝蓋後方彎曲處垂直量到地面。</li>
+        <li>量手肘離地高度：上臂自然下垂，手肘約 90 度，從手肘底部量到地面。</li>
+        <li>可選擇填入目前桌高，查看桌子偏高或偏低時怎麼調整。</li>
+        <li>按「計算」。數字不合理時會出現提示，不會顯示結果。</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+        <details>
+          <summary>為什麼要用穿鞋的尺寸？</summary>
+          <p>日常工作多半穿鞋。用穿鞋時量到的高度，比較接近實際坐姿。</p>
+        </details>
+        <details>
+          <summary>公式是什麼？</summary>
+          <p>建議椅面高度約等於膝窩高度；建議桌面高度約等於手肘離地高度。若桌子較高，就把椅子升高相同差距，並使用同高度的腳踏墊。若桌子較低，就升高桌子。這是簡化參考，不是醫療建議。</p>
+        </details>
+        <details>
+          <summary>輸入會被儲存或上傳嗎？</summary>
+          <p>不會。計算只在你的瀏覽器進行，關閉頁面後不會留下輸入內容。</p>
+        </details>
+        <details>
+          <summary>結果不舒服怎麼辦？</summary>
+          <p>把結果當作起點，再依椅子、桌板厚度與個人習慣微調。若有疼痛或舊傷，請諮詢醫療專業人員。</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">相關資源</h2>
+      <ul class="resource-list">
+        <li><a rel="sponsored noopener" href="https://chienhomeoffice.com/?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">居家辦公好物與人體工學椅介紹</a></li>
+        <li><a rel="sponsored noopener" href="https://chienhomeoffice.com/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">久坐周邊：腳踏墊、腰靠與螢幕支架</a></li>
+      </ul>
+      <p class="disclosure">本工具連回 chienhomeoffice.com。該網站部分連結為分潤連結，透過連結購買，維護者可能獲得佣金。本頁不含直接分潤連結。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>隱私：你輸入的尺寸只在瀏覽器內計算，不會離開裝置，也不會被儲存。</p>
+      <p>免責聲明：本工具的結果是簡化的參考值，不是醫療或人因工程專業建議，也不能取代專業評估。若有疼痛、舊傷或特殊需求，請尋求專業協助。</p>
+      <p><a href="../sit-break-reminder/">久坐休息提醒</a></p>
+      <p><a href="../printables/">計畫表與著色頁</a></p>
+      <p><a rel="sponsored noopener" href="https://chienhomeoffice.com/?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../js/calculator.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Desk and chair height calculator | Ergonomic seat and desk reference</title>
-  <meta name="description" content="Enter seated popliteal height and elbow-to-floor height, with shoes on, to estimate seat height, desk height, and whether a footrest may help. Calculation stays in your browser.">
+  <title>Free home-office tools</title>
+  <meta name="description" content="Desk and chair height calculator, sit-break reminder, and printable planners. The tools run in your browser.">
   <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/en/">
   <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
   <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/en/">
@@ -13,166 +13,32 @@
   <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/vi/">
   <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/tl/">
   <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
-<body>
+<body class="hub-body">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <h1 class="brand">Desk & chair height calculator</h1>
-      <nav class="lang-nav" aria-label="Language">
+  <header class="site-header hub-header">
+    <div class="title-bar">
+      <h1 class="brand">Home-office tools</h1>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="tile-grid" aria-label="Home-office tools">
+      <a class="tile" href="../calculator/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="28" width="28" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M22 36v14M42 36v14M18 22h8v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M34 18h14v22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Chair calculator</span></a>
+      <a class="tile" href="../sit-break-reminder/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M32 34V24M32 34l8 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 14h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Sit reminder</span></a>
+      <a class="tile" href="../printables/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="14" width="32" height="36" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M22 24h20M22 32h20M22 40h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Printable maker</span></a>
+      <a class="tile" rel="sponsored noopener" href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 26h28l-3 22H21L18 26z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 26c0-6 4-10 8-10s8 4 8 10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Product picks</span></a>
+      <a class="tile" href="#languages"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 32h32M32 16c6 6 6 26 0 32M32 16c-6 6-6 26 0 32" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Language</span></a>
+    </nav>
+    <nav class="lang-nav hub-langs" id="languages" aria-label="Language">
       <a href="../" hreflang="zh-TW">繁中</a>
       <a href="./" hreflang="en" aria-current="page">EN</a>
       <a href="../ja/" hreflang="ja">日本語</a>
       <a href="../id/" hreflang="id">ID</a>
       <a href="../vi/" hreflang="vi">VI</a>
       <a href="../tl/" hreflang="tl">TL</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    <p class="intro">Enter measurements taken while seated with shoes on to estimate a suitable seat and desk height.</p>
-
-    <p class="notice">The results are simplified reference values. They are not medical or professional ergonomic advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
-
-    <section class="card" aria-labelledby="form-title">
-      <h2 id="form-title">Enter measurements</h2>
-      <form id="calc-form" novalidate>
-        <div class="unit-toggle" role="group" aria-label="Units">
-          <button type="button" data-unit="cm" aria-pressed="true">Centimetres</button>
-          <button type="button" data-unit="in" aria-pressed="false">Inches</button>
-        </div>
-
-        <div class="field">
-          <label for="popliteal">Popliteal height</label>
-          <p class="hint" id="popliteal-hint">Sit upright with shoes on. Measure straight down from the bend behind the knee to the floor.</p>
-          <div class="input-row">
-            <input id="popliteal" name="popliteal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="popliteal-hint popliteal-error">
-            <span class="unit-suffix" data-unit-label>cm</span>
-          </div>
-          <p class="error" id="popliteal-error" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="elbow">Elbow-to-floor height</label>
-          <p class="hint" id="elbow-hint">Sit upright with relaxed shoulders. Bend the elbow to about 90 degrees and measure from the underside of the elbow to the floor.</p>
-          <div class="input-row">
-            <input id="elbow" name="elbow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="elbow-hint elbow-error">
-            <span class="unit-suffix" data-unit-label>cm</span>
-          </div>
-          <p class="error" id="elbow-error" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="desk">Current desk height (optional)</label>
-          <p class="hint" id="desk-hint">Measure from the floor to the desk surface. You can leave this blank and still get suggested heights.</p>
-          <div class="input-row">
-            <input id="desk" name="desk" type="text" inputmode="decimal" autocomplete="off" aria-describedby="desk-hint desk-error">
-            <span class="unit-suffix" data-unit-label>cm</span>
-          </div>
-          <p class="error" id="desk-error" hidden></p>
-        </div>
-
-        <div class="actions">
-          <button type="submit">Calculate</button>
-          <button type="button" id="reset-btn">Reset</button>
-        </div>
-        <p class="notice">The results are simplified reference values. They are not medical or professional ergonomic advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
-      </form>
-    </section>
-
-    <section class="card" id="results" hidden tabindex="-1" aria-labelledby="results-title" aria-live="polite">
-      <h2 id="results-title">Results</h2>
-      <div id="results-body"></div>
-      <p class="notice">The results are simplified reference values. They are not medical or professional ergonomic advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
-    </section>
-
-    <section class="card" aria-labelledby="diagram-heading">
-      <h2 id="diagram-heading">Posture and how to measure</h2>
-      <figure class="diagram">
-        <svg class="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="diagram-title diagram-desc">
-        <title id="diagram-title">Posture and how to measure</title>
-        <desc id="diagram-desc">Left: back of the knee to the floor. Right: elbow to the floor. Seat height is about popliteal height; desk height is about elbow-to-floor height.</desc>
-        <rect x="0" y="0" width="360" height="250" fill="#f4f1ea"/>
-        <line x1="16" y1="228" x2="344" y2="228" stroke="#1c1917" stroke-width="3"/>
-        <rect x="78" y="156" width="86" height="12" rx="3" fill="#0f5c4c"/>
-        <rect x="86" y="168" width="10" height="60" fill="#0f5c4c"/>
-        <rect x="146" y="168" width="10" height="60" fill="#0f5c4c"/>
-        <rect x="78" y="96" width="12" height="72" rx="3" fill="#0f5c4c"/>
-        <circle cx="112" cy="52" r="16" fill="#1c1917"/>
-        <path d="M112 68 v88" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M112 156 h56" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M168 156 v72" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M160 228 h24" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M112 92 h42" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M154 92 v28" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <rect x="198" y="114" width="126" height="10" rx="2" fill="#44403c"/>
-        <rect x="206" y="124" width="10" height="104" fill="#44403c"/>
-        <rect x="306" y="124" width="10" height="104" fill="#44403c"/>
-        <line x1="48" y1="156" x2="48" y2="228" stroke="#9f1239" stroke-width="2"/>
-        <polygon points="48,156 44,164 52,164" fill="#9f1239"/>
-        <polygon points="48,228 44,220 52,220" fill="#9f1239"/>
-        <text x="18" y="196" font-size="13" fill="#9f1239">P</text>
-        <line x1="248" y1="120" x2="248" y2="228" stroke="#0f5c4c" stroke-width="2"/>
-        <polygon points="248,120 244,128 252,128" fill="#0f5c4c"/>
-        <polygon points="248,228 244,220 252,220" fill="#0f5c4c"/>
-        <text x="256" y="180" font-size="13" fill="#0f5c4c">E</text>
-      </svg>
-        <figcaption>Left: back of the knee to the floor. Right: elbow to the floor. Seat height is about popliteal height; desk height is about elbow-to-floor height.</figcaption>
-      </figure>
-    </section>
-
-    <section class="card" aria-labelledby="how-title">
-      <h2 id="how-title">How to use</h2>
-      <ol>
-        <li>Wear the shoes you usually work in and sit on a firm, level chair with your back naturally upright.</li>
-        <li>Measure popliteal height: straight down from the bend behind the knee to the floor.</li>
-        <li>Measure elbow-to-floor height: upper arm hanging, elbow near 90 degrees, from the underside of the elbow to the floor.</li>
-        <li>Optionally enter your current desk height to see how to adjust if the desk is too high or too low.</li>
-        <li>Press Calculate. If a number is missing or out of range, an error appears and no result is shown.</li>
-      </ol>
-    </section>
-
-    <section class="card faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">FAQ</h2>
-        <details>
-          <summary>Why measure with shoes on?</summary>
-          <p>Most people work in shoes. Heights measured with shoes on are closer to the real sitting setup.</p>
-        </details>
-        <details>
-          <summary>What is the formula?</summary>
-          <p>Suggested seat height is about popliteal height. Suggested desk height is about elbow-to-floor height. If the desk is higher, raise the chair by the same difference and use a footrest of that height. If the desk is lower, raise the desk. These are simplified reference values, not medical advice.</p>
-        </details>
-        <details>
-          <summary>Are my inputs stored or uploaded?</summary>
-          <p>No. Calculation happens only in your browser. Inputs are not kept after you leave the page.</p>
-        </details>
-        <details>
-          <summary>What if the result feels uncomfortable?</summary>
-          <p>Use the numbers as a starting point, then fine-tune for your chair, desk thickness, and habits. If you have pain or an injury, ask a qualified health professional.</p>
-        </details>
-    </section>
-
-    <section class="card" aria-labelledby="resources-title">
-      <h2 id="resources-title">Related resources</h2>
-      <ul class="resource-list">
-        <li><a href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Home-office picks and ergonomic chairs</a></li>
-        <li><a href="https://chienhomeoffice.com/en/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Sitting accessories: footrests, lumbar pillows, and monitor arms</a></li>
-      </ul>
-      <p class="disclosure">This tool links back to chienhomeoffice.com. Some links on that site are affiliate links. If you buy through them, the maintainer may earn a commission. This page has no direct affiliate links.</p>
-    </section>
+    </nav>
+    <p class="disclosure">The pages linked here contain affiliate links. If you buy through them, I may earn a commission. Specs and prices are as shown on each product page.</p>
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Privacy: the measurements you enter are calculated in your browser only. They never leave your device and are not stored.</p>
-      <p>Disclaimer: The results are simplified reference values. They are not medical or professional ergonomic advice and do not replace a professional assessment. If you have pain, an old injury, or special needs, seek professional help.</p>
-      <p><a href="../sit-break-reminder/en/">Sit and break reminder</a></p>
-      <p><a href="../printables/en/">Printable planner and coloring pages</a></p>
-      <p><a href="https://chienhomeoffice.com/en?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">chienhomeoffice.com</a></p>
-    </div>
-  </footer>
-  <script src="../js/calculator.js"></script>
-  <script src="../js/i18n.js"></script>
-  <script src="../js/app.js"></script>
 </body>
 </html>

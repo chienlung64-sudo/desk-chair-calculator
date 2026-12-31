@@ -1,11 +1,13 @@
 # Free home-office tools
 
-This repository provides three static tools that run in the browser. Calculation, countdown, and printable sheets stay on the device. There is no build step, backend, or analytics.
+This repository provides three static tools that run in the browser. Calculation, countdown, and printable sheets stay on the device. There is no build step, backend, or analytics. The home page is the tool launcher.
 
 ## Tools
 
+Home: https://chienlung64-sudo.github.io/desk-chair-calculator/
+
 1. **Desk and chair height calculator** — Enter seated popliteal height and elbow-to-floor height, measured with shoes on, to estimate seat height, desk height, and whether a footrest may help when the desk is too high.  
-   Use it now: https://chienlung64-sudo.github.io/desk-chair-calculator/
+   Use it now: https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/
 2. **Sit and break reminder** — Choose 30, 45, 50, 60, or a custom 5 to 120 minutes. When time is up, the page reminds you to stand, stretch, or look far away. You can download a calendar reminder with no personal data.  
    Use it now: https://chienlung64-sudo.github.io/desk-chair-calculator/sit-break-reminder/
 3. **Printable planner and coloring pages** — Choose a weekly planner, daily to-do, 30-day habit tracker, water / stand-up / break tracker, or original coloring page. Preview, then print A4 or Letter, or save as PDF.  
@@ -19,7 +21,7 @@ This repository provides three static tools that run in the browser. Calculation
 
 Enter seated popliteal height and elbow-to-floor height, measured with shoes on, to estimate seat height, desk height, and whether a footrest may help when the desk is too high.
 
-**Use it now:** https://chienlung64-sudo.github.io/desk-chair-calculator/
+**Use it now:** https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/
 
 ## Features
 
@@ -110,7 +112,7 @@ Local tests:
 node printables/tests/printables.test.js
 ```
 
-Local preview: from the project root run `python3 -m http.server 8080`, then open `http://localhost:8080/`, `http://localhost:8080/sit-break-reminder/`, and `http://localhost:8080/printables/`.
+Local preview: from the project root run `python3 -m http.server 8080`, then open `http://localhost:8080/`, `http://localhost:8080/calculator/`, `http://localhost:8080/sit-break-reminder/`, and `http://localhost:8080/printables/`.
 
 ## Privacy and disclaimer
 

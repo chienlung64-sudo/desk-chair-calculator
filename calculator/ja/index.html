@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>デスクと椅子の高さ計算機｜座面と天板の目安</title>
+  <meta name="description" content="靴を履いて座ったときの膝裏の高さと、ひじから床までの高さを入れると、座面・天板の目安とフットレストの必要性を計算します。計算はブラウザ内だけで行います。">
+  <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/ja/">
+  <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/">
+  <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/ja/">
+  <link rel="alternate" hreflang="id" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/id/">
+  <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/vi/">
+  <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/tl/">
+  <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/calculator/">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="title-bar">
+      <a class="back-home" href="../../ja/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30 32 16l18 14v20H38V38H26v12H14V30z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>ホーム</span></a>
+      <h1 class="brand">デスクと椅子の高さ計算機</h1>
+    </div>
+    <nav class="lang-nav wrap" aria-label="言語">
+      <a href="../" hreflang="zh-TW">繁中</a>
+      <a href="../en/" hreflang="en">EN</a>
+      <a href="./" hreflang="ja" aria-current="page">日本語</a>
+      <a href="../id/" hreflang="id">ID</a>
+      <a href="../vi/" hreflang="vi">VI</a>
+      <a href="../tl/" hreflang="tl">TL</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">靴を履いて座った状態で測った寸法から、座面と天板の目安の高さを出します。</p>
+
+    <p class="notice">結果は簡易な参考値です。医療上または人間工学に関する専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">寸法を入力</h2>
+      <form id="calc-form" novalidate>
+        <div class="unit-toggle" role="group" aria-label="単位">
+          <button type="button" data-unit="cm" aria-pressed="true">センチメートル</button>
+          <button type="button" data-unit="in" aria-pressed="false">インチ</button>
+        </div>
+
+        <div class="field">
+          <label for="popliteal">膝裏の高さ</label>
+          <p class="hint" id="popliteal-hint">靴を履いて背筋を伸ばし、膝の裏側の曲がりから床まで垂直に測ります。</p>
+          <div class="input-row">
+            <input id="popliteal" name="popliteal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="popliteal-hint popliteal-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="popliteal-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="elbow">ひじから床までの高さ</label>
+          <p class="hint" id="elbow-hint">肩の力を抜いて座り、ひじを約 90 度に曲げ、ひじの下から床まで測ります。</p>
+          <div class="input-row">
+            <input id="elbow" name="elbow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="elbow-hint elbow-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="elbow-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="desk">今の机の高さ（任意）</label>
+          <p class="hint" id="desk-hint">床から天板まで測ります。空欄でも目安の高さは出せます。</p>
+          <div class="input-row">
+            <input id="desk" name="desk" type="text" inputmode="decimal" autocomplete="off" aria-describedby="desk-hint desk-error">
+            <span class="unit-suffix" data-unit-label>cm</span>
+          </div>
+          <p class="error" id="desk-error" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit">計算する</button>
+          <button type="button" id="reset-btn">リセット</button>
+        </div>
+        <p class="notice">結果は簡易な参考値です。医療上または人間工学に関する専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden tabindex="-1" aria-labelledby="results-title" aria-live="polite">
+      <h2 id="results-title">計算結果</h2>
+      <div id="results-body"></div>
+      <p class="notice">結果は簡易な参考値です。医療上または人間工学に関する専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+    </section>
+
+    <section class="card" aria-labelledby="diagram-heading">
+      <h2 id="diagram-heading">座り方と測り方</h2>
+      <figure class="diagram">
+        <svg class="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">座り方と測り方</title>
+        <desc id="diagram-desc">左：膝裏から床まで。右：ひじから床まで。座面は膝裏の高さ、天板はひじから床までの高さが目安です。</desc>
+        <rect x="0" y="0" width="360" height="250" fill="#f4f1ea"/>
+        <line x1="16" y1="228" x2="344" y2="228" stroke="#1c1917" stroke-width="3"/>
+        <rect x="78" y="156" width="86" height="12" rx="3" fill="#0f5c4c"/>
+        <rect x="86" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="146" y="168" width="10" height="60" fill="#0f5c4c"/>
+        <rect x="78" y="96" width="12" height="72" rx="3" fill="#0f5c4c"/>
+        <circle cx="112" cy="52" r="16" fill="#1c1917"/>
+        <path d="M112 68 v88" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 156 h56" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M168 156 v72" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M160 228 h24" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 92 h42" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <path d="M154 92 v28" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
+        <rect x="198" y="114" width="126" height="10" rx="2" fill="#44403c"/>
+        <rect x="206" y="124" width="10" height="104" fill="#44403c"/>
+        <rect x="306" y="124" width="10" height="104" fill="#44403c"/>
+        <line x1="48" y1="156" x2="48" y2="228" stroke="#9f1239" stroke-width="2"/>
+        <polygon points="48,156 44,164 52,164" fill="#9f1239"/>
+        <polygon points="48,228 44,220 52,220" fill="#9f1239"/>
+        <text x="18" y="196" font-size="13" fill="#9f1239">P</text>
+        <line x1="248" y1="120" x2="248" y2="228" stroke="#0f5c4c" stroke-width="2"/>
+        <polygon points="248,120 244,128 252,128" fill="#0f5c4c"/>
+        <polygon points="248,228 244,220 252,220" fill="#0f5c4c"/>
+        <text x="256" y="180" font-size="13" fill="#0f5c4c">E</text>
+      </svg>
+        <figcaption>左：膝裏から床まで。右：ひじから床まで。座面は膝裏の高さ、天板はひじから床までの高さが目安です。</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">使い方</h2>
+      <ol>
+        <li>普段仕事で履く靴を履き、平らな椅子に背筋を伸ばして座ります。</li>
+        <li>膝裏の高さ：膝の裏側の曲がりから床まで垂直に測ります。</li>
+        <li>ひじから床までの高さ：二の腕を下ろし、ひじを約 90 度にして、ひじの下から床まで測ります。</li>
+        <li>今の机の高さを入れると、机が高すぎる・低すぎるときの調整方法が分かります。</li>
+        <li>「計算する」を押します。空欄や範囲外の数字ではエラーが出て、結果は表示されません。</li>
+      </ol>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+        <details>
+          <summary>なぜ靴を履いた寸法なのですか？</summary>
+          <p>仕事中は靴を履いていることが多いためです。靴ありの高さの方が、実際の座り方に近くなります。</p>
+        </details>
+        <details>
+          <summary>計算式は？</summary>
+          <p>座面の目安は膝裏の高さとほぼ同じです。天板の目安は、座ったときのひじから床までの高さとほぼ同じです。机が高い場合は、同じ差だけ椅子を上げ、同じ高さのフットレストを使います。机が低い場合は机を上げます。簡易な目安であり、医療上の助言ではありません。</p>
+        </details>
+        <details>
+          <summary>入力内容は保存・送信されますか？</summary>
+          <p>いいえ。計算はブラウザ内だけで行われ、ページを閉じると入力は残りません。</p>
+        </details>
+        <details>
+          <summary>結果が合わないときは？</summary>
+          <p>目安として使い、椅子や天板の厚さ、好みに合わせて微調整してください。痛みやけががある場合は専門家に相談してください。</p>
+        </details>
+    </section>
+
+    <section class="card" aria-labelledby="resources-title">
+      <h2 id="resources-title">関連リンク</h2>
+      <ul class="resource-list">
+        <li><a rel="sponsored noopener" href="https://chienhomeoffice.com/ja?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">在宅ワーク用品とエルゴノミクスチェア</a></li>
+        <li><a rel="sponsored noopener" href="https://chienhomeoffice.com/ja/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">長く座るときの周辺用品：フットレスト、腰当て、モニターアーム</a></li>
+      </ul>
+      <p class="disclosure">このページのリンク先にはアフィリエイトリンクが含まれます。そこからご購入いただくと、紹介料を受け取ることがあります。仕様と価格は各商品ページの記載に準じます。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>プライバシー：入力した寸法はブラウザ内だけで計算され、端末の外へ送られず、保存もされません。</p>
+      <p>免責事項：結果は簡易な参考値です。医療上または人間工学に関する専門的な助言ではなく、専門家による評価に代わるものでもありません。痛み、けが、特別な事情がある場合は専門家に相談してください。</p>
+      <p><a href="../../sit-break-reminder/ja/">座りすぎ休憩リマインダー</a></p>
+      <p><a href="../../printables/ja/">プランナーとぬりえ</a></p>
+      <p><a rel="sponsored noopener" href="https://chienhomeoffice.com/ja?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">chienhomeoffice.com</a></p>
+    </div>
+  </footer>
+  <script src="../../js/calculator.js"></script>
+  <script src="../../js/i18n.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

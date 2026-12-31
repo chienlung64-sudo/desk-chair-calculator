@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Máy tính chiều cao bàn và ghế | Tham chiếu mặt ghế và mặt bàn</title>
-  <meta name="description" content="Nhập chiều cao khoeo chân và chiều cao từ khuỷu tay đến sàn khi ngồi mang giày để ước tính chiều cao ghế, bàn và có cần kê chân hay không. Phép tính chỉ chạy trên trình duyệt.">
+  <title>Công cụ làm việc tại nhà miễn phí</title>
+  <meta name="description" content="Máy tính chiều cao bàn ghế, nhắc nghỉ khi ngồi lâu và tạo trang in. Công cụ chạy trên trình duyệt.">
   <link rel="canonical" href="https://chienlung64-sudo.github.io/desk-chair-calculator/vi/">
   <link rel="alternate" hreflang="zh-TW" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
   <link rel="alternate" hreflang="en" href="https://chienlung64-sudo.github.io/desk-chair-calculator/en/">
@@ -13,166 +13,32 @@
   <link rel="alternate" hreflang="vi" href="https://chienlung64-sudo.github.io/desk-chair-calculator/vi/">
   <link rel="alternate" hreflang="tl" href="https://chienlung64-sudo.github.io/desk-chair-calculator/tl/">
   <link rel="alternate" hreflang="x-default" href="https://chienlung64-sudo.github.io/desk-chair-calculator/">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
-<body>
+<body class="hub-body">
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <h1 class="brand">Máy tính chiều cao bàn và ghế</h1>
-      <nav class="lang-nav" aria-label="Ngôn ngữ">
+  <header class="site-header hub-header">
+    <div class="title-bar">
+      <h1 class="brand">Công cụ làm việc tại nhà</h1>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="tile-grid" aria-label="Công cụ làm việc tại nhà">
+      <a class="tile" href="../calculator/vi/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="28" width="28" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M22 36v14M42 36v14M18 22h8v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M34 18h14v22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Máy tính ghế</span></a>
+      <a class="tile" href="../sit-break-reminder/vi/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M32 34V24M32 34l8 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 14h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Nhắc ngồi lâu</span></a>
+      <a class="tile" href="../printables/vi/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="14" width="32" height="36" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M22 24h20M22 32h20M22 40h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Tạo bản in</span></a>
+      <a class="tile" rel="sponsored noopener" href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 26h28l-3 22H21L18 26z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 26c0-6 4-10 8-10s8 4 8 10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Gợi ý sản phẩm</span></a>
+      <a class="tile" href="#languages"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 32h32M32 16c6 6 6 26 0 32M32 16c-6 6-6 26 0 32" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Ngôn ngữ</span></a>
+    </nav>
+    <nav class="lang-nav hub-langs" id="languages" aria-label="Ngôn ngữ">
       <a href="../" hreflang="zh-TW">繁中</a>
       <a href="../en/" hreflang="en">EN</a>
       <a href="../ja/" hreflang="ja">日本語</a>
       <a href="../id/" hreflang="id">ID</a>
       <a href="./" hreflang="vi" aria-current="page">VI</a>
       <a href="../tl/" hreflang="tl">TL</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    <p class="intro">Nhập số đo khi ngồi và mang giày để ước tính chiều cao mặt ghế và mặt bàn phù hợp.</p>
-
-    <p class="notice">Kết quả là giá trị tham khảo đơn giản hóa, không phải lời khuyên y tế hay lời khuyên công thái học chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
-
-    <section class="card" aria-labelledby="form-title">
-      <h2 id="form-title">Nhập số đo</h2>
-      <form id="calc-form" novalidate>
-        <div class="unit-toggle" role="group" aria-label="Đơn vị">
-          <button type="button" data-unit="cm" aria-pressed="true">Xăng-ti-mét</button>
-          <button type="button" data-unit="in" aria-pressed="false">Inch</button>
-        </div>
-
-        <div class="field">
-          <label for="popliteal">Chiều cao khoeo chân</label>
-          <p class="hint" id="popliteal-hint">Ngồi thẳng, mang giày. Đo thẳng đứng từ chỗ gập phía sau đầu gối xuống sàn.</p>
-          <div class="input-row">
-            <input id="popliteal" name="popliteal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="popliteal-hint popliteal-error">
-            <span class="unit-suffix" data-unit-label>cm</span>
-          </div>
-          <p class="error" id="popliteal-error" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="elbow">Chiều cao từ khuỷu tay đến sàn</label>
-          <p class="hint" id="elbow-hint">Ngồi thẳng, vai thả lỏng. Gập khuỷu tay khoảng 90 độ, đo từ mặt dưới khuỷu tay xuống sàn.</p>
-          <div class="input-row">
-            <input id="elbow" name="elbow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="elbow-hint elbow-error">
-            <span class="unit-suffix" data-unit-label>cm</span>
-          </div>
-          <p class="error" id="elbow-error" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="desk">Chiều cao bàn hiện tại (không bắt buộc)</label>
-          <p class="hint" id="desk-hint">Đo từ sàn đến mặt bàn. Có thể để trống vẫn nhận được chiều cao gợi ý.</p>
-          <div class="input-row">
-            <input id="desk" name="desk" type="text" inputmode="decimal" autocomplete="off" aria-describedby="desk-hint desk-error">
-            <span class="unit-suffix" data-unit-label>cm</span>
-          </div>
-          <p class="error" id="desk-error" hidden></p>
-        </div>
-
-        <div class="actions">
-          <button type="submit">Tính</button>
-          <button type="button" id="reset-btn">Đặt lại</button>
-        </div>
-        <p class="notice">Kết quả là giá trị tham khảo đơn giản hóa, không phải lời khuyên y tế hay lời khuyên công thái học chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
-      </form>
-    </section>
-
-    <section class="card" id="results" hidden tabindex="-1" aria-labelledby="results-title" aria-live="polite">
-      <h2 id="results-title">Kết quả</h2>
-      <div id="results-body"></div>
-      <p class="notice">Kết quả là giá trị tham khảo đơn giản hóa, không phải lời khuyên y tế hay lời khuyên công thái học chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
-    </section>
-
-    <section class="card" aria-labelledby="diagram-heading">
-      <h2 id="diagram-heading">Tư thế và cách đo</h2>
-      <figure class="diagram">
-        <svg class="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="diagram-title diagram-desc">
-        <title id="diagram-title">Tư thế và cách đo</title>
-        <desc id="diagram-desc">Trái: từ khoeo chân đến sàn. Phải: từ khuỷu tay đến sàn. Mặt ghế xấp xỉ chiều cao khoeo chân; mặt bàn xấp xỉ chiều cao từ khuỷu tay đến sàn.</desc>
-        <rect x="0" y="0" width="360" height="250" fill="#f4f1ea"/>
-        <line x1="16" y1="228" x2="344" y2="228" stroke="#1c1917" stroke-width="3"/>
-        <rect x="78" y="156" width="86" height="12" rx="3" fill="#0f5c4c"/>
-        <rect x="86" y="168" width="10" height="60" fill="#0f5c4c"/>
-        <rect x="146" y="168" width="10" height="60" fill="#0f5c4c"/>
-        <rect x="78" y="96" width="12" height="72" rx="3" fill="#0f5c4c"/>
-        <circle cx="112" cy="52" r="16" fill="#1c1917"/>
-        <path d="M112 68 v88" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M112 156 h56" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M168 156 v72" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M160 228 h24" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M112 92 h42" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <path d="M154 92 v28" fill="none" stroke="#1c1917" stroke-width="8" stroke-linecap="round"/>
-        <rect x="198" y="114" width="126" height="10" rx="2" fill="#44403c"/>
-        <rect x="206" y="124" width="10" height="104" fill="#44403c"/>
-        <rect x="306" y="124" width="10" height="104" fill="#44403c"/>
-        <line x1="48" y1="156" x2="48" y2="228" stroke="#9f1239" stroke-width="2"/>
-        <polygon points="48,156 44,164 52,164" fill="#9f1239"/>
-        <polygon points="48,228 44,220 52,220" fill="#9f1239"/>
-        <text x="18" y="196" font-size="13" fill="#9f1239">P</text>
-        <line x1="248" y1="120" x2="248" y2="228" stroke="#0f5c4c" stroke-width="2"/>
-        <polygon points="248,120 244,128 252,128" fill="#0f5c4c"/>
-        <polygon points="248,228 244,220 252,220" fill="#0f5c4c"/>
-        <text x="256" y="180" font-size="13" fill="#0f5c4c">E</text>
-      </svg>
-        <figcaption>Trái: từ khoeo chân đến sàn. Phải: từ khuỷu tay đến sàn. Mặt ghế xấp xỉ chiều cao khoeo chân; mặt bàn xấp xỉ chiều cao từ khuỷu tay đến sàn.</figcaption>
-      </figure>
-    </section>
-
-    <section class="card" aria-labelledby="how-title">
-      <h2 id="how-title">Cách dùng</h2>
-      <ol>
-        <li>Mang đôi giày bạn thường dùng khi làm việc, ngồi trên ghế phẳng và giữ lưng thẳng tự nhiên.</li>
-        <li>Đo chiều cao khoeo chân: thẳng đứng từ chỗ gập phía sau đầu gối xuống sàn.</li>
-        <li>Đo chiều cao từ khuỷu tay đến sàn: bắp tay buông, khuỷu tay khoảng 90 độ, từ mặt dưới khuỷu tay xuống sàn.</li>
-        <li>Có thể nhập chiều cao bàn hiện tại để xem cách chỉnh khi bàn quá cao hoặc quá thấp.</li>
-        <li>Nhấn Tính. Nếu số bị trống hoặc ngoài phạm vi, sẽ hiện thông báo lỗi và không hiện kết quả.</li>
-      </ol>
-    </section>
-
-    <section class="card faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Câu hỏi thường gặp</h2>
-        <details>
-          <summary>Vì sao đo khi mang giày?</summary>
-          <p>Hầu hết mọi người làm việc khi mang giày. Số đo khi mang giày gần với tư thế ngồi thực tế hơn.</p>
-        </details>
-        <details>
-          <summary>Công thức là gì?</summary>
-          <p>Chiều cao mặt ghế gợi ý xấp xỉ chiều cao khoeo chân. Chiều cao mặt bàn gợi ý xấp xỉ chiều cao từ khuỷu tay đến sàn. Nếu bàn cao hơn, hãy nâng ghế đúng phần chênh lệch và dùng kê chân cùng chiều cao đó. Nếu bàn thấp hơn, hãy nâng bàn. Đây là giá trị tham khảo đơn giản, không phải lời khuyên y tế.</p>
-        </details>
-        <details>
-          <summary>Số đo có bị lưu hoặc gửi đi không?</summary>
-          <p>Không. Phép tính chỉ chạy trên trình duyệt của bạn. Số đã nhập không được giữ lại sau khi bạn rời trang.</p>
-        </details>
-        <details>
-          <summary>Nếu kết quả ngồi không thoải mái thì sao?</summary>
-          <p>Hãy dùng các số này làm điểm bắt đầu, rồi chỉnh theo ghế, độ dày mặt bàn và thói quen. Nếu bị đau hoặc có chấn thương, hãy hỏi chuyên gia y tế.</p>
-        </details>
-    </section>
-
-    <section class="card" aria-labelledby="resources-title">
-      <h2 id="resources-title">Tài nguyên liên quan</h2>
-      <ul class="resource-list">
-        <li><a href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Gợi ý đồ dùng làm việc tại nhà và ghế công thái học</a></li>
-        <li><a href="https://chienhomeoffice.com/vi/sitting?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">Đồ dùng khi ngồi lâu: kê chân, gối tựa lưng và giá đỡ màn hình</a></li>
-      </ul>
-      <p class="disclosure">Công cụ này liên kết về chienhomeoffice.com. Một số liên kết trên trang đó là liên kết tiếp thị liên kết. Nếu bạn mua qua các liên kết ấy, người duy trì có thể nhận hoa hồng. Trang này không chứa liên kết tiếp thị trực tiếp.</p>
-    </section>
+    </nav>
+    <p class="disclosure">Các trang được liên kết ở đây có link affiliate: nếu bạn mua qua các link đó, mình có thể nhận được hoa hồng. Thông số và giá theo trang sản phẩm.</p>
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Quyền riêng tư: số đo bạn nhập chỉ được tính trên trình duyệt, không rời thiết bị và không được lưu.</p>
-      <p>Tuyên bố miễn trừ: Kết quả là giá trị tham khảo đơn giản hóa, không phải lời khuyên y tế hay lời khuyên công thái học chuyên môn, và không thay thế cho đánh giá của chuyên gia. Nếu bị đau, có chấn thương cũ hoặc có nhu cầu đặc biệt, hãy tìm hỗ trợ chuyên môn.</p>
-      <p><a href="../sit-break-reminder/vi/">Nhắc nghỉ khi ngồi lâu</a></p>
-      <p><a href="../printables/vi/">Kế hoạch và tranh tô màu</a></p>
-      <p><a href="https://chienhomeoffice.com/vi?utm_source=github-pages&utm_medium=referral&utm_campaign=desk-chair-calculator">chienhomeoffice.com</a></p>
-    </div>
-  </footer>
-  <script src="../js/calculator.js"></script>
-  <script src="../js/i18n.js"></script>
-  <script src="../js/app.js"></script>
 </body>
 </html>
