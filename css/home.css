@@ -1,11 +1,20 @@
 :root {
-  --bg: #0b2340;
-  --tile: #0e2c4e;
-  --text: #f4f7fb;
-  --muted: #d5deea;
-  --line: #2a5278;
-  --focus: #f4f7fb;
-  --tap: 44px;
+  --bg: #F7F8FA;
+  --card: #FFFFFF;
+  --title: #1E3A5F;
+  --tile: #E8F0FA;
+  --tile-border: #D6E0EC;
+  --tile-icon: #2B5C8F;
+  --tile-active: #2B5C8F;
+  --text: #1F2A44;
+  --muted: #4B5563;
+  --link: #0B57A4;
+  --line: #D6E0EC;
+  --focus: #1E3A5F;
+  --disclosure-bg: #FFF4D6;
+  --disclosure-text: #5C3D00;
+  --disclosure-border: #B7791F;
+  --tap: 48px;
 }
 
 *,
@@ -24,14 +33,15 @@ body {
   overflow-x: hidden;
   font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", "PingFang TC",
     "Hiragino Sans", "Microsoft JhengHei", sans-serif;
-  font-size: 1.05rem;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
 }
 
 a {
-  color: var(--text);
+  color: var(--link);
+  text-decoration: underline;
 }
 
 :focus-visible {
@@ -44,8 +54,8 @@ a {
   left: 0.75rem;
   top: -3rem;
   z-index: 10;
-  background: #f4f7fb;
-  color: #0b2340;
+  background: var(--card);
+  color: var(--text);
   padding: 0.6rem 0.9rem;
   min-height: var(--tap);
   border-radius: 8px;
@@ -55,6 +65,12 @@ a {
   top: 0.75rem;
 }
 
+.skip-link:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1E3A5F;
+}
+
 .title-bar {
   position: relative;
   display: flex;
@@ -62,22 +78,26 @@ a {
   justify-content: center;
   min-height: 56px;
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid var(--line);
-  background: #0a1e36;
+  border-bottom: 1px solid var(--title);
+  background: var(--title);
+  color: #FFFFFF;
 }
 
 .brand {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 22px;
   line-height: 1.3;
   font-weight: 750;
   text-align: center;
+  color: #FFFFFF;
 }
 
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
+  gap: 8px;
+  padding: 8px;
+  background: var(--bg);
 }
 
 .tile {
@@ -86,28 +106,48 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 118px;
+  min-height: 96px;
   padding: 0.9rem 0.4rem 0.8rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--tile-border);
+  border-radius: 10px;
   background: var(--tile);
-  color: var(--text);
+  color: var(--tile-icon);
   text-decoration: none;
   text-align: center;
-}
-
-.tile:nth-child(3n) {
-  border-right: 0;
+  box-shadow: 0 1px 3px rgba(30, 58, 95, 0.14);
 }
 
 .tile svg {
   width: 42px;
   height: 42px;
+  color: var(--tile-icon);
 }
 
 .tile span {
-  font-size: 0.92rem;
+  font-size: 17px;
   line-height: 1.3;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+.tile:hover,
+.tile:active,
+.tile:focus-visible {
+  background: var(--tile-active);
+  border-color: var(--tile-active);
+  color: #FFFFFF;
+}
+
+.tile:hover svg,
+.tile:active svg,
+.tile:focus-visible svg,
+.tile:hover span,
+.tile:active span,
+.tile:focus-visible span {
+  color: #FFFFFF;
 }
 
 .hub-langs {
@@ -127,25 +167,30 @@ a {
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  text-decoration: none;
-  color: var(--text);
-  background: #123556;
+  text-decoration: underline;
+  color: var(--link);
+  background: var(--card);
+  font-size: 17px;
 }
 
 .lang-nav a[aria-current="page"] {
-  background: #f4f7fb;
-  border-color: #f4f7fb;
-  color: #0b2340;
+  background: var(--title);
+  border-color: var(--title);
+  color: #FFFFFF;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .disclosure {
   margin: 0.8rem 0.75rem 1.4rem;
   padding: 0.75rem 0.85rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--disclosure-border);
+  border-left: 4px solid var(--disclosure-border);
   border-radius: 10px;
-  color: var(--muted);
-  font-size: 0.95rem;
+  background: var(--disclosure-bg);
+  color: var(--disclosure-text);
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 @media (min-width: 720px) {
@@ -159,6 +204,6 @@ a {
   }
 
   .brand {
-    font-size: 1.4rem;
+    font-size: 24px;
   }
 }
