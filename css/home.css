@@ -65,6 +65,12 @@ a {
   top: 0.75rem;
 }
 
+.skip-link:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1E3A5F;
+}
+
 .title-bar {
   position: relative;
   display: flex;
